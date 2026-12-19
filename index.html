@@ -130,6 +130,8 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:10px 0 30px}
 .bub{display:inline-flex;align-items:center;gap:8px;background:var(--soft);border-radius:99px;padding:6px 14px 6px 6px;font-weight:800;font-size:17px}
 .bub .av{font-size:26px;width:38px;height:38px;display:grid;place-items:center;background:var(--card);border-radius:50%}
 .bub.new{animation:pop .5s cubic-bezier(.2,.9,.3,1.4) both}
+.bub.away{opacity:.45}
+#net{position:fixed;left:0;right:0;top:0;z-index:10;background:#a3173f;color:#fff;text-align:center;font-weight:800;padding:10px 14px}
 .bub button{background:none;color:var(--muted);min-height:0;padding:0 2px;font-size:18px}
 .waiting{font-size:clamp(20px,3vw,28px);font-weight:900;text-align:center;margin:6px 0 0}
 /* intro */
@@ -220,6 +222,7 @@ body.hasrx main{padding-bottom:90px}body.hasrx footer{padding-bottom:90px}
 const API = 'https://vnafkpzdvjtfvzlqqjjv.supabase.co/rest/v1/rpc/';
 const KEY = 'sb_publishable_8NtWj45gUTyhOxQP3wLoHQ_Ym9rtUPc';
 const SKEY = 'hgn-session-v2', PKEY = 'hgn-host-prefs-v1';
+const APP_VERSION = '3';
 const SHAPES = ['♥', '★', '●', '◆', '▲', '■'];
 const KINDS = {poll: 'Poll: no right answer', quiz: 'Trivia: one right answer', text: 'Open answer: typed', award: 'Award: vote for a guest'};
 const $ = id => document.getElementById(id);
@@ -296,9 +299,15 @@ function nav() {
   const b = $('snd'); if (b) b.onclick = () => { Snd.on = !Snd.on; save('hgn-sound', Snd.on); Snd.init(); Snd.play('pop'); nav() };
 }
 function leave() {
-  if (!confirm(session?.host ? 'Close the host screen? The room stays open; you can reopen it from Edit questions → Rooms.' : 'Leave this game?')) return;
-  session = null; s = null; sig = ''; save(SKEY, null); history.replaceState(null, '', location.pathname); route();
+  if (!confirm(session?.host ? 'Close the host screen? The room stays open; you can reopen it from Edit questions → Rooms.' : 'Leave this game? You will be removed from the room.')) return;
+  if (session && !session.host) api('hgn_leave', {p_code: session.code, p_token: session.token}).catch(() => {});
+  dropSession();
 }
+function dropSession(msg) {
+  clearTimeout(pollT); session = null; s = null; sig = ''; save(SKEY, null); history.replaceState(null, '', location.pathname); netBanner(false); route();
+  if (msg) toast(msg);
+}
+const ENDED = /no longer in this room|expired|not found/i;
 function setSession(x) { session = x; save(SKEY, x); s = null; sig = ''; draft = ''; showClue = false; autoAsked = -1; entered = ''; rxSince = 0; rxReady = false; seenPlayers = new Set() }
 
 /* ---------- home ---------- */
@@ -327,7 +336,7 @@ function renderHome() {
     const av = document.querySelector('[name=av]:checked')?.value || '🌸', nick = $('nick').value;
     try {
       const j = await api('hgn_join', {p_code: $('room').value.trim(), p_name: nick, p_avatar: av});
-      save('hgn-avatar', av); save('hgn-nick', nick.trim()); setSession({...j, host: false}); Snd.play('pop'); route();
+      save('hgn-avatar', av); save('hgn-nick', nick.trim()); setSession({...j, host: false}); Snd.play('pop'); route(); if (j.rejoined) toast('Welcome back! Your spot and score are saved 💗', false);
     } catch (er) { toast(er.message) } finally { busy = false; const b = $('joinb'); if (b) b.disabled = false }
   };
   $('hostb').onclick = () => askPin('Start a party room', 'Enter your admin PIN to create a room.', async pin => {
@@ -359,13 +368,22 @@ async function poll() {
   try {
     const v = await api('hgn_state', {p_code: mine.code, p_token: mine.token, p_since: rxSince});
     if (session === mine) apply(v);
+    fails = 0; netBanner(false);
   } catch (er) {
-    if (session === mine) {
-      toast(er.message);
-      if (/expired|not found/i.test(er.message)) { session = null; save(SKEY, null); s = null; route(); return }
-    }
+    if (session !== mine) return;
+    if (ENDED.test(er.message)) return dropSession(er.message);
+    fails++; if (fails >= 2) netBanner(true);
   }
-  pollT = setTimeout(poll, document.hidden ? 3000 : 900);
+  pollT = setTimeout(poll, document.hidden ? 3000 : fails ? Math.min(5000, 900 * fails) : 900);
+}
+let fails = 0;
+function netBanner(on) {
+  let b = $('net');
+  if (!on) { b?.remove(); return }
+  if (b) return;
+  b = document.createElement('div'); b.id = 'net'; b.setAttribute('role', 'status');
+  b.textContent = 'Reconnecting… check your Wi-Fi or data. Your spot is saved.';
+  document.body.append(b);
 }
 function viewOf(v) { return v.phase === 'question' && performance.now() < introEnd ? 'intro' : v.phase }
 function apply(v) {
@@ -380,19 +398,19 @@ function apply(v) {
 }
 function refresh() {
   const v = s, view = viewOf(v);
-  const lobbyKey = v.phase === 'lobby' || v.phase === 'finished' ? v.players.map(p => p.name + p.avatar).join('|') : '';
+  const lobbyKey = v.phase === 'lobby' || v.phase === 'finished' ? v.players.map(p => p.name + p.avatar + (p.away ? 'z' : '')).join('|') : '';
   const k = [view, v.index, lobbyKey, JSON.stringify(v.selected), v.private_clue || '', JSON.stringify(v.counts || ''), v.score].join('~');
   if (k !== sig) { sig = k; renderGame() } else live();
 }
 async function act(action, data = {}) {
   if (busy || !session) return; busy = true;
   try { apply(await api('hgn_host', {p_code: session.code, p_token: session.token, p_action: action, p_data: data})) }
-  catch (er) { toast(er.message) } finally { busy = false }
+  catch (er) { if (ENDED.test(er.message)) return dropSession(er.message); toast(er.message) } finally { busy = false }
 }
 async function vote(v) {
   if (busy) return; busy = true;
   try { const r = await api('hgn_vote', {p_code: session.code, p_token: session.token, p_index: s.index, p_vote: v}); Snd.play('lock'); navigator.vibrate?.(30); draft = ''; apply(r) }
-  catch (er) { toast(er.message) } finally { busy = false }
+  catch (er) { if (ENDED.test(er.message)) return dropSession(er.message); toast(er.message) } finally { busy = false }
 }
 function react(e) {
   floatEmoji(e, s?.avatar ? s.avatar + ' ' + (s.me || '') : '');
@@ -446,7 +464,7 @@ function live(quiet = false) {
     if (fresh.length) renderGame();
     return;
   }
-  const l = $('live'); if (l) l.textContent = `${s.answered} / ${s.count} answered`;
+  const l = $('live'); if (l) l.textContent = `${s.answered} / ${s.expected ?? s.count} answered`;
   const d = $('done');
   if (d) s.players.filter(p => p.done && !doneSeen.has(p.name)).forEach(p => {
     doneSeen.add(p.name); const sp = document.createElement('span'); sp.textContent = p.avatar; sp.title = p.name; d.append(sp); if (s.host && !quiet) Snd.play('pop');
@@ -487,10 +505,14 @@ function renderGame() {
   doneSeen = new Set(); live(true);
 }
 
+function roomCount() {
+  const away = s.players.filter(p => p.away).length;
+  return `In the room · ${s.count}` + (away ? ` <span class="muted small">(${away} away 💤)</span>` : '');
+}
 function bubbles(canKick) {
   const out = s.players.map(p => {
     const isNew = !seenPlayers.has(p.name);
-    return `<span class="bub${isNew ? ' new' : ''}">${av(p)}${esc(p.name)}${canKick ? `<button data-kick="${esc(p.name)}" aria-label="Remove ${esc(p.name)}">×</button>` : ''}</span>`;
+    return `<span class="bub${isNew ? ' new' : ''}${p.away ? ' away' : ''}" title="${p.away ? 'Away: phone asleep or closed' : ''}">${av(p)}${esc(p.name)}${p.away ? ' 💤' : ''}${canKick ? `<button data-kick="${esc(p.name)}" aria-label="Remove ${esc(p.name)}">×</button>` : ''}</span>`;
   }).join('');
   if (s.host && s.players.some(p => !seenPlayers.has(p.name)) && seenPlayers.size) Snd.play('pop');
   s.players.forEach(p => seenPlayers.add(p.name));
@@ -499,14 +521,14 @@ function bubbles(canKick) {
 function playerLobby() {
   return `<section class="card center"><div style="font-size:64px" class="popin">${esc(s.avatar || '🌸')}</div><h2>You're in, ${esc(s.me)}!</h2>
   <p class="muted">Get comfy. The game starts when your host is ready. Tap the emojis below to hype everyone up.</p></section>
-  <section class="card"><h3>In the room · ${s.count}</h3><div class="names" id="plist">${bubbles(false)}</div></section>`;
+  <section class="card"><h3>${roomCount()}</h3><div class="names" id="plist">${bubbles(false)}</div></section>`;
 }
 function hostLobby() {
   const sel = new Set(prefs.games.filter(id => games.some(g => g.id === id)));
   return `<section class="card"><div class="lobby"><div><p class="muted" style="margin:0">Join at <b>${esc(location.host + location.pathname)}</b> with code</p>
   <div class="code">${esc(s.code)}</div><p class="small muted" style="overflow-wrap:anywhere">${esc(joinLink())}</p>
   <div class="row"><button id="copy">Copy join link</button><span class="small muted">Want to play too? Join on your phone.</span></div></div><div id="qr" aria-label="QR code to join"></div></div></section>
-  <section class="card"><h3>In the room · ${s.count}</h3><div class="names" id="plist">${bubbles(true) || '<p class="waiting">Waiting for the girls to join… 💅</p>'}</div></section>
+  <section class="card"><h3>${roomCount()}</h3><div class="names" id="plist">${bubbles(true) || '<p class="waiting">Waiting for the girls to join… 💅</p>'}</div></section>
   <section class="card"><div class="row spread"><h3 style="margin:0">Choose tonight's games</h3><div class="row"><button class="soft tiny" id="all">All</button><button class="ghost tiny" id="none">Clear</button></div></div>
   <div class="games">${games.map(g => `<label class="game"><input type="checkbox" data-game="${esc(g.id)}" ${sel.has(g.id) ? 'checked' : ''}><span><b>${esc(g.name)}</b><small>${g.count} questions · ${esc(g.description)}</small></span></label>`).join('')}</div>
   <div class="opts"><label>Seconds per question<select id="secs">${[10, 15, 20, 30, 45, 60, 90, 120].map(n => `<option ${n === prefs.seconds ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
@@ -580,7 +602,7 @@ function myFeedback(q) {
   const mine = s.selected, answered = mine !== null && mine !== undefined;
   if (q.kind === 'quiz') {
     if (mine === s.correct) return `<div class="fb good"><div class="big">Correct!</div><p>+${s.last_points} points${s.streak > 1 ? ` · 🔥 ${s.streak} in a row` : ''}</p><p>You're in ${ordinal(s.rank)} place</p></div>`;
-    return `<div class="fb bad"><div class="big">${answered ? 'Oops!' : 'Too slow! ⏰'}</div><p>The answer was ${esc(q.options[s.correct])}</p><p>You're in ${ordinal(s.rank)} place</p></div>`;
+    return `<div class="fb bad"><div class="big">${answered ? 'Oops!' : 'Too slow! ⏰'}</div><p>The answer was ${esc(q.options[s.correct])}</p>${s.score > 0 ? `<p>You're in ${ordinal(s.rank)} place</p>` : '<p>Next one is yours!</p>'}</div>`;
   }
   if (q.kind === 'text') return `<div class="fb meh"><div class="big">👀</div><p>Answers are up on the big screen</p></div>`;
   if (!answered) return `<div class="fb meh"><div class="big">Missed it 👀</div><p>Get the next one!</p></div>`;
@@ -607,7 +629,7 @@ function results() {
     if (q.kind === 'quiz' && s.fastest) o += `<div class="callout">⚡ Fastest finger: <span style="font-size:24px">${esc(s.fastest.a)}</span> ${esc(s.fastest.n)} <span class="muted">(${s.fastest.s}s)</span></div>`;
   }
   if (s.note) o += `<div class="note">${esc(s.note)}</div>`;
-  if (host) o += `<div class="hostbar"><b>${s.answered} / ${s.count} answered</b><div class="row"><button class="ghost" id="end">End game</button><button id="next">${s.index >= s.total ? 'Final results 🏆' : 'Next question →'}</button></div></div>`;
+  if (host) o += `<div class="hostbar"><b>${s.answered} / ${s.expected ?? s.count} answered</b><div class="row"><button class="ghost" id="end">End game</button><button id="next">${s.index >= s.total ? 'Final results 🏆' : 'Next question →'}</button></div></div>`;
   else o += `<p class="center muted small">Waiting for the next question…</p>`;
   o += '</section>';
   if (q.kind === 'quiz') o += board(host ? 5 : 3, true);
@@ -825,6 +847,16 @@ async function route() {
   else { clearTimeout(pollT); renderHome() }
 }
 addEventListener('hashchange', route);
+async function checkVersion() {
+  try {
+    const v = (await (await fetch('version.json?t=' + Date.now(), {cache: 'no-store'})).json()).v;
+    if (!v || v === APP_VERSION) return;
+    const typing = draft || adm.dirty || /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || '') || $('dlg').open;
+    if (!typing) location.reload();
+  } catch {}
+}
+setInterval(checkVersion, 45000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) checkVersion() });
 document.addEventListener('visibilitychange', () => { if (!document.hidden && session) poll() });
 (async () => {
   if (session && preJoin && session.code !== preJoin && !session.host) { session = null; save(SKEY, null) }

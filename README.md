@@ -21,3 +21,11 @@ A live, Kahoot-style party game for a PJ party with the Bible study girls. Guest
 - **Award**: guests vote for someone in the room.
 
 Games marked "secret card" (charades, taboo) show the note privately to the host until results.
+
+## How dropouts are handled
+- A guest counts as "here" while her page is open (it checks in every second). If her phone sleeps or the tab closes, she shows as **away 💤** on the host screen after 15 seconds, and questions stop waiting for her.
+- Away guests come back automatically when they reopen the page, with their score.
+- **Leave** removes a guest from the room straight away.
+- Lost your session (new phone, cleared browser)? Join with the same nickname: once that seat has been quiet for 20 seconds you get it back, score included.
+- If the connection drops, the page shows "Reconnecting…" and keeps trying.
+- Open pages check `version.json` and reload themselves when a new version is published. Bump `APP_VERSION` in `index.html` and `version.json` together on each release.
