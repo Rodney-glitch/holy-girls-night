@@ -87,10 +87,6 @@ input[type=checkbox],input[type=radio]{accent-color:var(--pink);width:20px;heigh
 .hostbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
 .score{display:flex;justify-content:space-between;padding:10px 4px;border-bottom:1px solid var(--line);font-weight:700}
 .score b{font-variant-numeric:tabular-nums}
-.podium{display:flex;justify-content:center;align-items:flex-end;gap:12px;margin:22px 0 6px}
-.podium div{width:min(30%,170px);text-align:center;font-weight:900}
-.podium span{display:grid;place-items:center;border-radius:16px 16px 0 0;color:#fff;font-size:30px;margin-top:8px}
-.p1 span{height:150px;background:var(--gold);color:#2b1325}.p2 span{height:110px;background:var(--pink)}.p3 span{height:80px;background:#6a4cc2}
 .clue{background:light-dark(#fff4cc,#3d3110);border:2px dashed var(--gold);border-radius:14px;padding:16px;font-size:22px;font-weight:900;margin:10px 0}
 /* editor */
 .glist .gi{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
@@ -106,6 +102,109 @@ dialog::backdrop{background:#0006}
 footer{text-align:center;color:var(--muted);font-size:14px;padding:10px 0 30px}
 @media(max-width:760px){.hero,.grid,.lobby,.games{grid-template-columns:minmax(0,1fr)}.hero svg{max-height:200px;order:-1}.answers{grid-template-columns:minmax(0,1fr)}.ans{min-height:64px}#qr{margin:auto}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* ---- v2 game feel ---- */
+#fx{position:fixed;inset:0;pointer-events:none;z-index:8;overflow:hidden}
+.flt{position:absolute;bottom:-60px;font-size:44px;animation:floatUp 3.2s ease-out forwards;text-align:center;line-height:1}
+.flt small{display:block;font-size:12px;font-weight:800;background:#0007;color:#fff;border-radius:8px;padding:1px 6px;margin-top:2px;white-space:nowrap}
+@keyframes floatUp{0%{transform:translateY(0) scale(.5);opacity:0}12%{opacity:1;transform:translateY(-60px) scale(1.25)}100%{transform:translateY(-75vh) translateX(var(--dx,0)) scale(1);opacity:0}}
+@keyframes pop{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+@keyframes grow{from{height:0}}
+@keyframes growW{from{width:0}}
+@keyframes slideIn{from{transform:translateX(-40px);opacity:0}}
+@keyframes rise{from{transform:scaleY(0)}}
+@keyframes fadeUp{from{transform:translateY(16px);opacity:0}}
+@keyframes shake{10%,90%{transform:translateX(-2px)}20%,80%{transform:translateX(4px)}30%,50%,70%{transform:translateX(-8px)}40%,60%{transform:translateX(8px)}}
+@keyframes beat{0%{transform:scale(1.6);opacity:0}30%{opacity:1}100%{transform:scale(1)}}
+@keyframes glow{50%{box-shadow:0 0 0 8px #f5b70055}}
+.popin{animation:pop .45s cubic-bezier(.2,.9,.3,1.3) both}
+.fadeup{animation:fadeUp .5s ease-out both}
+.tools{display:flex;gap:8px;align-items:center}
+.ico{background:var(--soft);color:var(--ink);min-height:40px;width:44px;padding:0;border-radius:12px;font-size:18px}
+/* avatar picker */
+.avs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:6px 0 14px}
+.avs label{display:grid;place-items:center;font-size:26px;height:48px;border-radius:12px;background:var(--bg);border:2px solid var(--line);cursor:pointer}
+.avs input{position:absolute;opacity:0;pointer-events:none}
+.avs label:has(input:checked){border-color:var(--pink);background:var(--soft);transform:scale(1.08)}
+.avs label:has(input:focus-visible){outline:3px solid var(--gold)}
+/* lobby bubbles */
+.bub{display:inline-flex;align-items:center;gap:8px;background:var(--soft);border-radius:99px;padding:6px 14px 6px 6px;font-weight:800;font-size:17px}
+.bub .av{font-size:26px;width:38px;height:38px;display:grid;place-items:center;background:var(--card);border-radius:50%}
+.bub.new{animation:pop .5s cubic-bezier(.2,.9,.3,1.4) both}
+.bub button{background:none;color:var(--muted);min-height:0;padding:0 2px;font-size:18px}
+.waiting{font-size:clamp(20px,3vw,28px);font-weight:900;text-align:center;margin:6px 0 0}
+/* intro */
+.intro{text-align:center;padding:clamp(20px,5vw,50px) 0}
+.intro .qtext{animation:pop .6s .2s cubic-bezier(.2,.9,.3,1.2) both}
+.cd{width:120px;height:120px;border-radius:50%;margin:10px auto 0;display:grid;place-items:center;background:var(--pink);color:#fff;font-size:64px;font-weight:900}
+.cd span{animation:beat .9s ease-out both;display:block}
+.roundtag{display:inline-block;background:var(--plum);color:var(--bg);border-radius:99px;padding:6px 16px;font-weight:900;animation:pop .5s both}
+/* timer ring */
+.ring{--p:100;width:84px;height:84px;border-radius:50%;flex:none;display:grid;place-items:center;background:conic-gradient(var(--pink) calc(var(--p)*1%),var(--soft) 0)}
+.ring span{width:66px;height:66px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:30px;font-weight:900;font-variant-numeric:tabular-nums}
+.ring.hurry{background:conic-gradient(var(--bad) calc(var(--p)*1%),var(--soft) 0);animation:shake .5s infinite}
+.answers .ans{animation:pop .4s cubic-bezier(.2,.9,.3,1.3) both}
+.answers .ans:nth-child(2){animation-delay:.07s}.answers .ans:nth-child(3){animation-delay:.14s}.answers .ans:nth-child(4){animation-delay:.21s}.answers .ans:nth-child(5){animation-delay:.28s}.answers .ans:nth-child(6){animation-delay:.35s}
+.ans:active:not(:disabled){transform:scale(.97)}
+.done{display:flex;flex-wrap:wrap;gap:6px;min-height:44px;align-items:center;margin-top:12px}
+.done span{font-size:28px;animation:pop .45s cubic-bezier(.2,.9,.3,1.5) both}
+.live{font-weight:800}
+/* results chart */
+.headline{text-align:center;font-size:clamp(22px,3.6vw,36px);font-weight:900;margin:6px 0 4px;animation:pop .5s .9s both}
+.subline{text-align:center;color:var(--muted);font-weight:700;animation:fadeUp .5s 1.1s both}
+.chart{display:grid;grid-auto-columns:minmax(0,1fr);grid-auto-flow:column;gap:12px;align-items:end;margin:18px 0 6px}
+.col{display:flex;flex-direction:column;align-items:stretch;gap:8px}
+.col .cnt{text-align:center;font-size:clamp(24px,4vw,40px);font-weight:900;font-variant-numeric:tabular-nums}
+.col .pct{text-align:center;color:var(--muted);font-weight:800;font-size:14px;margin-top:-8px}
+.col .track{height:clamp(150px,30vh,300px);display:flex;align-items:flex-end;padding-top:40px}
+.col .barv{width:100%;border-radius:14px 14px 6px 6px;min-height:8px;animation:grow 1s var(--d,0s) cubic-bezier(.2,.9,.3,1.15) both;position:relative}
+.col.win .barv{animation:grow 1s var(--d,0s) cubic-bezier(.2,.9,.3,1.15) both,glow 1.2s 1.2s 2}
+.col.win .barv::before{content:'👑';position:absolute;top:-38px;left:50%;transform:translateX(-50%);font-size:30px;animation:pop .5s 1s both}
+.col.dim{opacity:.38}
+.col .lab{display:flex;gap:8px;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:clamp(14px,1.8vw,19px);color:#fff;border-radius:12px;padding:8px 10px;min-height:52px;overflow-wrap:anywhere}
+.col .lab.c2{color:#2b1325}
+.who{display:flex;flex-wrap:wrap;gap:4px;justify-content:center}
+.chip{display:inline-flex;align-items:center;gap:3px;background:var(--soft);border-radius:99px;padding:2px 8px 2px 4px;font-size:13px;font-weight:800;animation:pop .4s both}
+.hbars{display:grid;gap:10px;margin:16px 0}
+.hb{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center}
+.hb .nm{font-weight:800}
+.hb .trk{grid-column:1/-1;height:26px;background:var(--soft);border-radius:99px;overflow:hidden}
+.hb .fil{height:100%;border-radius:99px;animation:growW 1s var(--d,0s) cubic-bezier(.2,.9,.3,1.1) both}
+.hb.win .nm::after{content:' 👑'}
+.hb .who{justify-content:flex-start;grid-column:1/-1}
+.callout{display:flex;align-items:center;gap:10px;justify-content:center;flex-wrap:wrap;background:var(--soft);border-radius:16px;padding:12px;margin:12px 0;font-weight:800;animation:fadeUp .5s 1.2s both}
+/* phone feedback */
+.fb{border-radius:24px;padding:26px 18px;text-align:center;color:#fff;margin:16px 0;animation:pop .5s both}
+.fb .big{font-size:clamp(34px,9vw,56px);font-family:Shrikhand,Georgia,serif;font-weight:400;line-height:1.1}
+.fb.good{background:#158f75}.fb.bad{background:#c0392b;animation:pop .4s both,shake .6s .4s}.fb.meh{background:var(--plum);color:var(--bg)}.fb.gold{background:var(--gold);color:#2b1325}
+.fb p{margin:6px 0 0;font-weight:800;font-size:18px}
+.locked{text-align:center;padding:24px 10px}
+.locked .big{font-size:clamp(28px,7vw,44px);animation:pop .5s both}
+/* leaderboard */
+.lb .row2{display:grid;grid-template-columns:34px 40px minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:10px 6px;border-bottom:1px solid var(--line);font-weight:800;animation:slideIn .5s both}
+.lb .rk{font-size:20px;font-weight:900;color:var(--muted);text-align:center}
+.lb .av{font-size:28px}
+.lb .plus{background:var(--ok);color:#fff;border-radius:99px;padding:2px 10px;font-size:14px}
+.lb .mv{font-size:13px;width:38px;text-align:right}.lb .up{color:var(--ok)}.lb .down{color:var(--bad)}
+.lb b{font-variant-numeric:tabular-nums;font-size:20px}
+.lb .me{background:var(--soft);border-radius:12px}
+/* podium */
+.podium{display:flex;justify-content:center;align-items:flex-end;gap:12px;margin:26px 0 6px}
+.podium>div{width:min(30%,190px);text-align:center;font-weight:900}
+.podium .av{font-size:clamp(36px,7vw,60px);display:block;animation:pop .6s both}
+.podium .nm{font-size:clamp(16px,2.6vw,24px);animation:fadeUp .5s both}
+.podium .blk{display:grid;place-items:center;border-radius:18px 18px 0 0;color:#fff;font-size:34px;margin-top:8px;transform-origin:bottom;animation:rise .8s cubic-bezier(.2,.9,.3,1.1) both}
+.podium .p1 .blk{height:170px;background:var(--gold);color:#2b1325}.podium .p2 .blk{height:120px;background:var(--pink)}.podium .p3 .blk{height:85px;background:#6a4cc2}
+.podium .p3 *{animation-delay:.3s}.podium .p2 *{animation-delay:1.3s}.podium .p1 *{animation-delay:2.4s}
+.podium .p3 .blk{animation-delay:.1s}.podium .p2 .blk{animation-delay:1.1s}.podium .p1 .blk{animation-delay:2.2s}
+.notes{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin:12px 0}
+.notes div{background:light-dark(#fff4cc,#3d3110);color:var(--ink);border-radius:6px 6px 16px 6px;padding:16px;font-weight:800;font-size:18px;box-shadow:0 6px 16px #0002;animation:pop .45s both;overflow-wrap:anywhere}
+.notes div:nth-child(odd){transform:rotate(-1.5deg)}.notes div:nth-child(even){transform:rotate(1.2deg)}
+/* reactions bar */
+.rxbar{position:fixed;left:0;right:0;bottom:0;z-index:7;display:flex;justify-content:center;gap:4px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--card) 92%,transparent);border-top:1px solid var(--line);backdrop-filter:blur(8px)}
+.rxbar button{background:var(--soft);font-size:24px;min-height:46px;width:min(11vw,52px);padding:0;border-radius:14px}
+.rxbar button:active{transform:scale(1.25)}
+body.hasrx main{padding-bottom:90px}body.hasrx footer{padding-bottom:90px}
+@media(max-width:760px){.hero svg{display:none}.logo{font-size:20px}.lb .row2{grid-template-columns:28px 34px minmax(0,1fr) auto}.lb .mv{display:none}}
 </style>
 </head>
 <body>
@@ -114,6 +213,7 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:10px 0 30px}
 <main id="app"><p class="muted">Loading…</p></main>
 <footer>Faith · friendship · pajamas · keep it kind</footer>
 <dialog id="dlg"></dialog>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
 {
@@ -144,24 +244,62 @@ function toast(m, err = true) {
 }
 
 /* ---------- shared state ---------- */
+const AVATARS = ['👑', '🦋', '🌸', '💅', '🎀', '🧸', '🌙', '⭐', '🍓', '🦄', '💖', '🕊️'];
+const RX = ['😂', '🔥', '🙏', '😱', '💅', '❤️', '🚩', '👀'];
+const LOCKED = ['Locked in 🔒', 'Bold choice 👀', 'Okay, decisive queen 👑', 'Your answer is with the Lord now 🙏', 'Submitted. No take-backs 💅', 'Now we wait… ⏳'];
 let games = [], session = load(SKEY, null), s = null, sig = '', draft = '', showClue = false, busy = false;
-let prefs = Object.assign({games: ['flags'], seconds: 20, per_game: 0, shuffle: false, auto: true}, load(PKEY, {}));
-let endAt = 0, autoAsked = -1, pollT = null;
+let prefs = Object.assign({games: ['flags'], seconds: 20, per_game: 0, shuffle: false, auto: true, voters: true}, load(PKEY, {}));
+let endAt = 0, introEnd = 0, autoAsked = -1, pollT = null, entered = '', rxSince = 0, rxReady = false, lastTickSec = -1;
+let seenPlayers = new Set(), doneSeen = new Set();
 const params = new URLSearchParams(location.search);
 const preJoin = (params.get('join') || '').replace(/\D/g, '').slice(0, 6);
+const fx = document.createElement('div'); fx.id = 'fx'; document.body.append(fx);
+
+/* ---------- sound (generated, no files) ---------- */
+const Snd = {
+  ctx: null, on: load('hgn-sound', true),
+  init() { try { if (!this.ctx) this.ctx = new (window.AudioContext || window.webkitAudioContext)(); if (this.ctx.state === 'suspended') this.ctx.resume() } catch {} },
+  tone(f, d = .15, type = 'sine', vol = .2, when = 0, slide = 0) {
+    if (!this.on || !this.ctx) return;
+    const t = this.ctx.currentTime + when, o = this.ctx.createOscillator(), g = this.ctx.createGain();
+    o.type = type; o.frequency.setValueAtTime(f, t); if (slide) o.frequency.exponentialRampToValueAtTime(slide, t + d);
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.001, t + d);
+    o.connect(g).connect(this.ctx.destination); o.start(t); o.stop(t + d + .03);
+  },
+  play(n) {
+    const T = this.tone.bind(this);
+    ({
+      pop: () => T(600, .14, 'sine', .25, 0, 1000),
+      tick: () => T(1250, .05, 'square', .05),
+      hurry: () => T(900, .08, 'square', .09),
+      count: () => T(440, .18, 'triangle', .22),
+      go: () => { T(523, .12, 'triangle', .25); T(784, .3, 'triangle', .25, .12) },
+      lock: () => T(700, .1, 'sine', .2, 0, 1400),
+      reveal: () => [523, 659, 784, 1047].forEach((f, i) => T(f, .32, 'triangle', .18, i * .09)),
+      right: () => [659, 880, 1319].forEach((f, i) => T(f, .28, 'triangle', .22, i * .1)),
+      wrong: () => { T(330, .25, 'sawtooth', .1); T(233, .45, 'sawtooth', .1, .22) },
+      rx: () => T(1500, .06, 'sine', .06, 0, 2200),
+      drum: () => { for (let i = 0; i < 30; i++) T(110 + Math.random() * 40, .07, 'triangle', .22 + i / 150, i * .075) },
+      fanfare: () => [523, 523, 523, 659, 784, 659, 784, 1047].forEach((f, i) => T(f, .25, 'triangle', .22, [0, .14, .28, .42, .72, .92, 1.06, 1.26][i]))
+    })[n]?.();
+  }
+};
+addEventListener('pointerdown', () => Snd.init(), true);
+const boom = (big = false) => window.confetti?.({particleCount: big ? 220 : 110, spread: big ? 110 : 75, startVelocity: big ? 55 : 40, origin: {y: .65}, colors: ['#d63a72', '#f5b700', '#6a4cc2', '#158f75', '#ffffff'], disableForReducedMotion: true});
 
 function nav() {
   const view = location.hash === '#edit' ? 'edit' : 'play';
-  $('nav').innerHTML = view === 'edit'
-    ? `<a class="pill" href="#">Back to game</a>`
-    : session ? `<button class="ghost tiny" id="leave">${session.host ? 'Close host screen' : 'Leave'}</button>` : `<a class="pill" href="#edit">Edit questions</a>`;
+  const snd = `<button class="ico" id="snd" aria-label="${Snd.on ? 'Mute sounds' : 'Turn sounds on'}" title="Sounds">${Snd.on ? '🔊' : '🔇'}</button>`;
+  $('nav').innerHTML = `<div class="tools">${view === 'edit' ? `<a class="pill" href="#">Back to game</a>`
+    : snd + (session ? `<button class="ghost tiny" id="leave">${session.host ? 'Close host screen' : 'Leave'}</button>` : `<a class="pill" href="#edit">Edit questions</a>`)}</div>`;
   const l = $('leave'); if (l) l.onclick = leave;
+  const b = $('snd'); if (b) b.onclick = () => { Snd.on = !Snd.on; save('hgn-sound', Snd.on); Snd.init(); Snd.play('pop'); nav() };
 }
 function leave() {
   if (!confirm(session?.host ? 'Close the host screen? The room stays open; you can reopen it from Edit questions → Rooms.' : 'Leave this game?')) return;
   session = null; s = null; sig = ''; save(SKEY, null); history.replaceState(null, '', location.pathname); route();
 }
-function setSession(x) { session = x; save(SKEY, x); s = null; sig = ''; draft = ''; showClue = false; autoAsked = -1 }
+function setSession(x) { session = x; save(SKEY, x); s = null; sig = ''; draft = ''; showClue = false; autoAsked = -1; entered = ''; rxSince = 0; rxReady = false; seenPlayers = new Set() }
 
 /* ---------- home ---------- */
 const art = `<svg viewBox="0 0 420 320" role="img" aria-label="A crescent moon, stars and two pillows">
@@ -172,19 +310,25 @@ const art = `<svg viewBox="0 0 420 320" role="img" aria-label="A crescent moon, 
 <text x="135" y="252" text-anchor="middle" font-family="Shrikhand,serif" font-size="22" fill="#fff">PJs</text></svg>`;
 
 function renderHome() {
+  document.body.classList.remove('hasrx');
+  const myAv = load('hgn-avatar', AVATARS[Math.floor(Math.random() * AVATARS.length)]);
   $('app').innerHTML = `<section class="hero"><div><h1>Holy girls.<br>Good vibes.</h1>
   <p class="muted" style="font-size:19px">Grab your phone, enter the room code and vote along. Polls, Bible trivia, red flags and a little friendly chaos.</p>
   <form class="card join" id="joinf"><h2>Join the game</h2>
   <label for="room">Room code</label><input id="room" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="123456" required value="${esc(preJoin)}">
-  <label for="nick">Your nickname</label><input id="nick" maxlength="24" autocomplete="nickname" placeholder="e.g. Queen Esther" required>
+  <label for="nick">Your nickname</label><input id="nick" maxlength="24" autocomplete="nickname" placeholder="e.g. Queen Esther" required value="${esc(load('hgn-nick', ''))}">
+  <label>Pick your avatar</label><div class="avs" role="radiogroup">${AVATARS.map(a => `<label><input type="radio" name="av" value="${a}" ${a === myAv ? 'checked' : ''}>${a}</label>`).join('')}</div>
   <button id="joinb">Join →</button></form></div>${art}</section>
   <div class="grid"><section class="card"><h3>Hosting tonight?</h3><p class="muted">Open this on the laptop or TV everyone can see. You'll need your admin PIN.</p>
   <button class="soft" id="hostb">Start a party room</button></section>
   <section class="card"><h3>Tonight's lineup</h3><div class="lineup">${games.map(g => `<span class="pill">${esc(g.name)}</span>`).join('') || '<span class="muted">No games yet.</span>'}</div></section></div>`;
   $('joinf').onsubmit = async e => {
-    e.preventDefault(); if (busy) return; busy = true; $('joinb').disabled = true;
-    try { const j = await api('hgn_join', {p_code: $('room').value.trim(), p_name: $('nick').value}); setSession({...j, host: false}); route() }
-    catch (er) { toast(er.message) } finally { busy = false; const b = $('joinb'); if (b) b.disabled = false }
+    e.preventDefault(); if (busy) return; busy = true; $('joinb').disabled = true; Snd.init();
+    const av = document.querySelector('[name=av]:checked')?.value || '🌸', nick = $('nick').value;
+    try {
+      const j = await api('hgn_join', {p_code: $('room').value.trim(), p_name: nick, p_avatar: av});
+      save('hgn-avatar', av); save('hgn-nick', nick.trim()); setSession({...j, host: false}); Snd.play('pop'); route();
+    } catch (er) { toast(er.message) } finally { busy = false; const b = $('joinb'); if (b) b.disabled = false }
   };
   $('hostb').onclick = () => askPin('Start a party room', 'Enter your admin PIN to create a room.', async pin => {
     const j = await api('hgn_create_room', {p_pin: pin}); setSession({...j, host: true}); route();
@@ -201,7 +345,7 @@ function askPin(title, text, fn) {
   $('pinx').onclick = () => d.close();
   $('pinedit').onclick = () => d.close();
   $('pinf').onsubmit = async e => {
-    e.preventDefault(); $('pinok').disabled = true;
+    e.preventDefault(); $('pinok').disabled = true; Snd.init();
     try { await fn($('pin').value); d.close() } catch (er) { toast(er.message) } finally { const b = $('pinok'); if (b) b.disabled = false }
   };
   d.showModal(); $('pin').focus();
@@ -213,7 +357,7 @@ async function poll() {
   if (!session || location.hash === '#edit') return;
   const mine = session;
   try {
-    const v = await api('hgn_state', {p_code: mine.code, p_token: mine.token});
+    const v = await api('hgn_state', {p_code: mine.code, p_token: mine.token, p_since: rxSince});
     if (session === mine) apply(v);
   } catch (er) {
     if (session === mine) {
@@ -221,16 +365,24 @@ async function poll() {
       if (/expired|not found/i.test(er.message)) { session = null; save(SKEY, null); s = null; route(); return }
     }
   }
-  pollT = setTimeout(poll, document.hidden ? 3000 : 1000);
+  pollT = setTimeout(poll, document.hidden ? 3000 : 900);
 }
+function viewOf(v) { return v.phase === 'question' && performance.now() < introEnd ? 'intro' : v.phase }
 function apply(v) {
-  if (s && s.index !== v.index) { draft = ''; showClue = false }
-  endAt = performance.now() + (v.remaining_ms || 0);
-  const host = v.host;
-  const k = [v.phase, v.index, v.players.join('|'), JSON.stringify(v.selected), host ? v.answered : '', v.private_clue || '', JSON.stringify(v.counts || '')].join('~');
+  if (s && s.index !== v.index) { draft = ''; showClue = false; doneSeen = new Set() }
+  const now = performance.now();
+  introEnd = now + (v.intro_ms || 0);
+  endAt = introEnd + (v.remaining_ms || 0);
   s = v;
-  if (k !== sig) { sig = k; renderGame() }
-  if (host && prefs.auto && v.phase === 'closed' && autoAsked !== v.index) { autoAsked = v.index; act('reveal') }
+  reactions(v.reactions || []);
+  refresh();
+  if (v.host && prefs.auto && v.phase === 'closed' && autoAsked !== v.index) { autoAsked = v.index; act('reveal') }
+}
+function refresh() {
+  const v = s, view = viewOf(v);
+  const lobbyKey = v.phase === 'lobby' || v.phase === 'finished' ? v.players.map(p => p.name + p.avatar).join('|') : '';
+  const k = [view, v.index, lobbyKey, JSON.stringify(v.selected), v.private_clue || '', JSON.stringify(v.counts || ''), v.score].join('~');
+  if (k !== sig) { sig = k; renderGame() } else live();
 }
 async function act(action, data = {}) {
   if (busy || !session) return; busy = true;
@@ -239,115 +391,268 @@ async function act(action, data = {}) {
 }
 async function vote(v) {
   if (busy) return; busy = true;
-  try { apply(await api('hgn_vote', {p_code: session.code, p_token: session.token, p_index: s.index, p_vote: v})); draft = '' }
+  try { const r = await api('hgn_vote', {p_code: session.code, p_token: session.token, p_index: s.index, p_vote: v}); Snd.play('lock'); navigator.vibrate?.(30); draft = ''; apply(r) }
   catch (er) { toast(er.message) } finally { busy = false }
+}
+function react(e) {
+  floatEmoji(e, s?.avatar ? s.avatar + ' ' + (s.me || '') : '');
+  Snd.play('rx');
+  api('hgn_react', {p_code: session.code, p_token: session.token, p_emoji: e}).catch(() => {});
+}
+function reactions(list) {
+  const fresh = list.filter(r => r.id > rxSince);
+  if (list.length) rxSince = Math.max(rxSince, ...list.map(r => r.id));
+  if (!rxReady) { rxReady = true; return }
+  fresh.forEach((r, i) => { if (r.n !== s?.me) setTimeout(() => floatEmoji(r.e, r.a + ' ' + r.n), i * 120) });
+}
+function floatEmoji(e, label) {
+  if (fx.childElementCount > 40) return;
+  const el = document.createElement('div');
+  el.className = 'flt'; el.style.left = (6 + Math.random() * 84) + '%'; el.style.setProperty('--dx', (Math.random() * 80 - 40) + 'px');
+  el.textContent = e;
+  if (label && s?.host) { const sm = document.createElement('small'); sm.textContent = label; el.append(sm) }
+  fx.append(el); setTimeout(() => el.remove(), 3300);
 }
 function tick() {
   requestAnimationFrame(tick);
   if (!s || s.phase !== 'question') return;
-  const left = Math.max(0, endAt - performance.now()), t = $('timer'), b = $('tbar');
-  if (t) t.textContent = Math.ceil(left / 1000);
-  if (b) b.style.width = (left / (s.seconds * 10)) + '%';
+  const now = performance.now();
+  if (now < introEnd) {
+    const sec = Math.ceil((introEnd - now) / 1000), el = $('cdn');
+    if (el && el.dataset.v != sec) { el.dataset.v = sec; el.innerHTML = `<span>${sec > 1 ? sec - 1 : 'Go!'}</span>`; if (s.host) Snd.play('count') }
+    return;
+  }
+  if (sig.startsWith('intro')) { refresh(); Snd.play('go'); return }
+  const left = Math.max(0, endAt - now), sec = Math.ceil(left / 1000), t = $('timer');
+  if (t) {
+    t.style.setProperty('--p', left / (s.seconds * 10));
+    $('tnum').textContent = sec;
+    t.classList.toggle('hurry', sec <= 5 && left > 0);
+  }
+  if (s.host && sec !== lastTickSec && left > 0) { lastTickSec = sec; Snd.play(sec <= 5 ? 'hurry' : 'tick') }
 }
 requestAnimationFrame(tick);
 
 function joinLink() { return location.origin + location.pathname + '?join=' + s.code }
+const av = p => `<span class="av">${esc(p.avatar)}</span>`;
+const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
+
+/* runs on every poll without re-rendering: lobby joins, live answer count */
+function live(quiet = false) {
+  if (!s) return;
+  if (s.phase === 'lobby') {
+    const box = $('plist'); if (!box) return;
+    const fresh = s.players.filter(p => !seenPlayers.has(p.name));
+    if (fresh.length) renderGame();
+    return;
+  }
+  const l = $('live'); if (l) l.textContent = `${s.answered} / ${s.count} answered`;
+  const d = $('done');
+  if (d) s.players.filter(p => p.done && !doneSeen.has(p.name)).forEach(p => {
+    doneSeen.add(p.name); const sp = document.createElement('span'); sp.textContent = p.avatar; sp.title = p.name; d.append(sp); if (s.host && !quiet) Snd.play('pop');
+  });
+}
+
+function onEnter(key) {
+  if (key === entered) return; const first = !entered; entered = key; if (first) return;
+  const v = viewOf(s), q = s.question;
+  if (v === 'results') {
+    if (s.host) { Snd.play('reveal'); if (q.kind === 'award' && Math.max(0, ...(s.counts || [])) > 0) setTimeout(() => boom(), 900) }
+    else if (q.kind === 'quiz') { if (s.selected === s.correct) { Snd.play('right'); setTimeout(boom, 200); navigator.vibrate?.([40, 40, 40]) } else { Snd.play('wrong'); navigator.vibrate?.(200) } }
+    else if (q.kind === 'award' && iWon()) { Snd.play('fanfare'); boom(true) }
+    else Snd.play('reveal');
+  }
+  if (v === 'finished') {
+    if (s.host) { Snd.play('drum'); setTimeout(() => { Snd.play('fanfare'); boom(true); setTimeout(() => boom(true), 700) }, 2500) }
+    else if (s.rank && s.rank <= 3 && s.score > 0) { setTimeout(() => { Snd.play('fanfare'); boom(true) }, 600) }
+  }
+}
+function iWon() {
+  const c = s.counts || [], mx = Math.max(0, ...c), i = (s.question.options || []).indexOf(s.me);
+  return mx > 0 && i >= 0 && c[i] === mx;
+}
 
 function renderGame() {
   if (!s) { $('app').innerHTML = '<p class="muted">Connecting…</p>'; return }
-  const host = s.host, q = s.question;
-  let o = `<div class="row spread"><div class="row"><span class="pill">Room ${esc(s.code)}</span><span class="muted small">${s.count} player${s.count === 1 ? '' : 's'}${s.me ? ' · you are <b>' + esc(s.me) + '</b>' : ''}</span></div>${!host && s.score ? `<span class="pill">⭐ ${s.score}</span>` : ''}</div>`;
-
-  if (s.phase === 'lobby') o += host ? hostLobby() : `<section class="card center"><h2>You're in, ${esc(s.me)}!</h2><p class="muted">Get comfy. The game starts when your host is ready. Keep this page open.</p></section>${playersCard(false)}`;
+  const host = s.host, view = viewOf(s);
+  document.body.classList.toggle('hasrx', !host);
+  let o = `<div class="row spread"><div class="row"><span class="pill">Room ${esc(s.code)}</span><span class="muted small">${plural(s.count, 'player')}${s.me ? ' · ' + esc(s.avatar || '') + ' <b>' + esc(s.me) + '</b>' : ''}</span></div>${!host && s.score ? `<span class="pill">⭐ ${s.score}</span>` : ''}</div>`;
+  if (s.phase === 'lobby') o += host ? hostLobby() : playerLobby();
   else if (s.phase === 'finished') o += finished();
-  else if (q) o += question();
+  else if (s.question) o += view === 'intro' ? intro() : s.phase === 'results' ? results() : question();
+  if (!host) o += `<div class="rxbar" aria-label="Send a reaction">${RX.map(e => `<button data-rx="${e}" aria-label="React ${e}">${e}</button>`).join('')}</div>`;
   $('app').innerHTML = o;
   wireGame();
+  onEnter(view + ':' + s.index);
+  doneSeen = new Set(); live(true);
 }
 
-function playersCard(canKick) {
-  return `<section class="card"><h3>In the room · ${s.count}</h3><div class="names">${s.players.map(p => `<span class="pill">${esc(p)}${canKick ? `<button data-kick="${esc(p)}" aria-label="Remove ${esc(p)}">×</button>` : ''}</span>`).join('') || '<span class="muted">Waiting for the girls to join…</span>'}</div></section>`;
+function bubbles(canKick) {
+  const out = s.players.map(p => {
+    const isNew = !seenPlayers.has(p.name);
+    return `<span class="bub${isNew ? ' new' : ''}">${av(p)}${esc(p.name)}${canKick ? `<button data-kick="${esc(p.name)}" aria-label="Remove ${esc(p.name)}">×</button>` : ''}</span>`;
+  }).join('');
+  if (s.host && s.players.some(p => !seenPlayers.has(p.name)) && seenPlayers.size) Snd.play('pop');
+  s.players.forEach(p => seenPlayers.add(p.name));
+  return out;
 }
-
+function playerLobby() {
+  return `<section class="card center"><div style="font-size:64px" class="popin">${esc(s.avatar || '🌸')}</div><h2>You're in, ${esc(s.me)}!</h2>
+  <p class="muted">Get comfy. The game starts when your host is ready. Tap the emojis below to hype everyone up.</p></section>
+  <section class="card"><h3>In the room · ${s.count}</h3><div class="names" id="plist">${bubbles(false)}</div></section>`;
+}
 function hostLobby() {
   const sel = new Set(prefs.games.filter(id => games.some(g => g.id === id)));
   return `<section class="card"><div class="lobby"><div><p class="muted" style="margin:0">Join at <b>${esc(location.host + location.pathname)}</b> with code</p>
   <div class="code">${esc(s.code)}</div><p class="small muted" style="overflow-wrap:anywhere">${esc(joinLink())}</p>
   <div class="row"><button id="copy">Copy join link</button><span class="small muted">Want to play too? Join on your phone.</span></div></div><div id="qr" aria-label="QR code to join"></div></div></section>
-  ${playersCard(true)}
+  <section class="card"><h3>In the room · ${s.count}</h3><div class="names" id="plist">${bubbles(true) || '<p class="waiting">Waiting for the girls to join… 💅</p>'}</div></section>
   <section class="card"><div class="row spread"><h3 style="margin:0">Choose tonight's games</h3><div class="row"><button class="soft tiny" id="all">All</button><button class="ghost tiny" id="none">Clear</button></div></div>
   <div class="games">${games.map(g => `<label class="game"><input type="checkbox" data-game="${esc(g.id)}" ${sel.has(g.id) ? 'checked' : ''}><span><b>${esc(g.name)}</b><small>${g.count} questions · ${esc(g.description)}</small></span></label>`).join('')}</div>
   <div class="opts"><label>Seconds per question<select id="secs">${[10, 15, 20, 30, 45, 60, 90, 120].map(n => `<option ${n === prefs.seconds ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
   <label>Questions per game<select id="per">${[0, 3, 5, 8, 10, 12, 15, 20].map(n => `<option value="${n}" ${n === prefs.per_game ? 'selected' : ''}>${n || 'All'}</option>`).join('')}</select></label></div>
   <div class="row"><label class="row"><input type="checkbox" id="shuf" ${prefs.shuffle ? 'checked' : ''}> Shuffle questions</label>
-  <label class="row"><input type="checkbox" id="auto" ${prefs.auto ? 'checked' : ''}> Show results automatically when time is up</label></div>
+  <label class="row"><input type="checkbox" id="auto" ${prefs.auto ? 'checked' : ''}> Show results automatically</label>
+  <label class="row"><input type="checkbox" id="vot" ${prefs.voters ? 'checked' : ''}> Show who voted for what</label></div>
   <div class="row spread" style="margin-top:16px"><span class="muted small" id="selcount"></span><button id="start" style="font-size:19px">Start game →</button></div></section>`;
 }
 
-function question() {
-  const q = s.question, host = s.host, res = s.phase === 'results', closed = s.phase === 'closed', mine = s.selected, answered = mine !== null && mine !== undefined;
-  const kindLabel = {quiz: 'Trivia', poll: 'Poll', text: 'Open answer', award: 'Award vote'}[q.kind];
-  let o = `<section class="card"><div class="qhead"><div><b style="color:var(--pink)">${esc(q.game)}</b><div class="small muted">Question ${s.index} of ${s.total} · ${kindLabel}</div></div>
-  <div class="timer" id="timer">${res ? '✓' : closed ? '0' : Math.ceil(s.remaining_ms / 1000)}</div></div>
-  <div class="bar"><span id="tbar" style="width:${res || closed ? (res ? 100 : 0) : s.remaining_ms / (s.seconds * 10)}%"></span></div>
-  <div class="qtext">${esc(q.text)}</div>`;
+const kindLabel = k => ({quiz: 'Trivia', poll: 'Poll', text: 'Open answer', award: 'Award vote'}[k]);
+function intro() {
+  const q = s.question;
+  return `<section class="card intro"><span class="roundtag">${esc(q.game)}</span><p class="muted" style="margin-top:10px">Question ${s.index} of ${s.total} · ${kindLabel(q.kind)}</p>
+  <div class="qtext">${esc(q.text)}</div><div class="cd" id="cdn"><span>3</span></div><p class="muted" style="margin-top:12px">${s.host ? 'Get ready…' : 'Get ready… answers open in a moment!'}</p></section>`;
+}
 
+function question() {
+  const q = s.question, host = s.host, closed = s.phase === 'closed', mine = s.selected, answered = mine !== null && mine !== undefined;
+  const sec = Math.ceil(s.remaining_ms / 1000);
+  let o = `<section class="card"><div class="qhead"><div><b style="color:var(--pink)">${esc(q.game)}</b><div class="small muted">Question ${s.index} of ${s.total} · ${kindLabel(q.kind)}</div></div>
+  <div class="ring" id="timer" style="--p:${closed ? 0 : s.remaining_ms / (s.seconds * 10)}"><span id="tnum">${closed ? 0 : sec}</span></div></div>
+  <div class="qtext">${esc(q.text)}</div>`;
   if (host && s.private_clue) o += `<button class="soft" id="clueb">${showClue ? 'Hide' : 'Show'} the secret card (actor / clue-giver only)</button>${showClue ? `<div class="clue">${esc(s.private_clue)}</div>` : ''}`;
 
-  if (q.kind === 'text') {
-    if (res) o += `<h3>Answers (anonymous)</h3><div class="resp">${(s.responses || []).map(x => `<div>${esc(x)}</div>`).join('') || '<p class="muted">No answers this time.</p>'}</div>`;
-    else if (!host && !answered && !closed) o += `<label for="resp">Your answer</label><textarea id="resp" rows="3" maxlength="220" placeholder="Type here…">${esc(draft)}</textarea><button id="send" style="width:100%">Send answer</button><p class="small muted center">Answers are shown without names.</p>`;
-    else if (host && !res) o += `<p class="center muted">Answers are coming in on phones…</p>`;
+  if (!host && answered) {
+    o += `<div class="locked"><div class="big">${esc(LOCKED[s.index % LOCKED.length])}</div>${q.kind !== 'text' && q.options[mine] != null ? `<p class="muted">You picked <b>${esc(q.options[mine])}</b></p>` : ''}<p class="live muted" id="live"></p></div>`;
+  } else if (q.kind === 'text') {
+    if (!host && !closed) o += `<label for="resp">Your answer</label><textarea id="resp" rows="3" maxlength="220" placeholder="Type here…">${esc(draft)}</textarea><button id="send" style="width:100%">Send answer</button><p class="small muted center">Answers are shown without names.</p>`;
+    else o += `<p class="center muted">Answers are coming in on phones…</p>`;
   } else {
-    const counts = s.counts || [], total = counts.reduce((a, b) => a + b, 0), max = Math.max(0, ...counts);
-    o += `<div class="answers">${q.options.map((opt, i) => {
-      const n = counts[i] || 0, pct = total ? Math.round(n / total * 100) : 0;
-      let cls = 'c' + (i % 6);
-      if (mine === i) cls += ' mine';
-      if (res) { if (q.kind === 'quiz') cls += s.correct === i ? ' win' : ' dim'; else if (n === max && max > 0) cls += ' win' }
-      else if (answered && mine !== i) cls += ' dim';
-      return `<button class="ans ${cls}" data-vote="${i}" ${host || answered || res || closed ? 'disabled' : ''}><span class="sh">${SHAPES[i % 6]}</span><span>${esc(opt)}</span>${res ? `<span class="ct">${n}</span><span class="fill" style="width:${pct}%"></span>` : ''}${res && q.kind === 'quiz' && s.correct === i ? '<span class="ct">✓</span>' : ''}</button>`;
-    }).join('')}</div>`;
+    o += `<div class="answers">${q.options.map((opt, i) => `<button class="ans c${i % 6}" data-vote="${i}" ${host || closed ? 'disabled' : ''}><span class="sh">${SHAPES[i % 6]}</span><span>${esc(opt)}</span></button>`).join('')}</div>`;
   }
+  if (closed && !host) o += `<div class="status">Time's up! ⏰</div>`;
+  if (host) {
+    o += `<div class="done" id="done" aria-label="Who has answered"></div>
+    <div class="hostbar"><b class="live" id="live"></b><div class="row"><button class="ghost" id="end">End game</button><button class="soft" id="skip">Skip</button><button id="reveal">Show results →</button></div></div>`;
+  } else if (!answered) o += `<p class="center small muted live" id="live"></p>`;
+  return o + '</section>';
+}
 
-  if (res && s.note) o += `<div class="note">${esc(s.note)}</div>`;
+function chart(q, opts) {
+  const counts = s.counts || [], voters = s.voters || [], total = counts.reduce((a, b) => a + b, 0), max = Math.max(0, ...counts);
+  const win = i => q.kind === 'quiz' ? s.correct === i : max > 0 && counts[i] === max;
+  const chips = i => { const v = voters[i] || []; return v.slice(0, 10).map((p, j) => `<span class="chip" style="animation-delay:${1.1 + j * .06}s">${esc(p.a)} ${esc(p.n)}</span>`).join('') + (v.length > 10 ? `<span class="chip">+${v.length - 10}</span>` : '') };
+  const horizontal = opts.length > 6 || innerWidth < 760;
+  if (horizontal) return `<div class="hbars">${opts.map((o, i) => {
+    const n = counts[i] || 0, pct = total ? Math.round(n / total * 100) : 0;
+    return `<div class="hb ${win(i) ? 'win' : ''}" style="${q.kind === 'quiz' && !win(i) ? 'opacity:.45' : ''}"><span class="nm">${q.kind === 'award' ? '' : SHAPES[i % 6] + ' '}${esc(o)}${q.kind === 'quiz' && win(i) ? ' ✓' : ''}</span><b><span data-count="${n}">0</span> <span class="muted small">${pct}%</span></b>
+    <div class="trk"><div class="fil c${i % 6}" style="width:${max ? Math.max(3, n / max * 100) : 3}%;--d:${i * .1}s"></div></div><div class="who">${chips(i)}</div></div>`;
+  }).join('')}</div>`;
+  return `<div class="chart">${opts.map((o, i) => {
+    const n = counts[i] || 0, pct = total ? Math.round(n / total * 100) : 0, w = win(i);
+    return `<div class="col ${w ? 'win' : q.kind === 'quiz' ? 'dim' : ''}"><div class="cnt" data-count="${n}">0</div><div class="pct">${pct}%</div>
+    <div class="track"><div class="barv c${i % 6}" style="height:${max ? Math.max(4, n / max * 100) : 4}%;--d:${i * .12}s"></div></div>
+    <div class="lab c${i % 6}"><span>${SHAPES[i % 6]}</span><span>${esc(o)}${q.kind === 'quiz' && w ? ' ✓' : ''}</span></div><div class="who">${chips(i)}</div></div>`;
+  }).join('')}</div>`;
+}
 
-  if (!host) {
-    if (res && q.kind === 'quiz') {
-      const right = s.selected === s.correct;
-      o += `<div class="status"><div class="big ${right ? 'ok' : 'bad'}">${right ? 'Correct! +' + s.last_points : answered ? 'Not this time' : 'Too slow!'}</div>${s.streak > 1 ? `<div>🔥 ${s.streak} in a row</div>` : ''}<div>You're #${s.rank} with ${s.score} points</div></div>`;
-    } else if (res) o += `<div class="status">Waiting for the next question…</div>`;
-    else if (answered) o += `<div class="status">Locked in! Waiting for everyone else…</div>`;
-    else if (closed) o += `<div class="status">Time's up!</div>`;
-  } else {
-    o += `<div class="hostbar"><b>${s.answered} / ${s.count} answered</b><div class="row"><button class="ghost" id="end">End game</button>
-    ${res ? `<button id="next">${s.index >= s.total ? 'Finish' : 'Next question'} →</button>` : `<button class="soft" id="skip">Skip</button><button id="reveal">Show results →</button>`}</div></div>`;
+function headline(q) {
+  const c = s.counts || [], total = c.reduce((a, b) => a + b, 0), max = Math.max(0, ...c), tops = q.options.filter((_, i) => c[i] === max);
+  if (q.kind === 'quiz') return `Answer: ${esc(q.options[s.correct])}`;
+  if (!total) return 'No votes this time 😴';
+  if (q.kind === 'award') return tops.length > 1 ? `It's a tie! ${tops.map(esc).join(' & ')} 🤝` : `👑 ${esc(tops[0])} takes it!`;
+  if (max === total && total > 1) return `Unanimous! 💯 ${esc(tops[0])}`;
+  if (tops.length > 1) return `It's a tie! 🤝`;
+  return `The girls have spoken: ${esc(tops[0])}`;
+}
+
+function myFeedback(q) {
+  const mine = s.selected, answered = mine !== null && mine !== undefined;
+  if (q.kind === 'quiz') {
+    if (mine === s.correct) return `<div class="fb good"><div class="big">Correct!</div><p>+${s.last_points} points${s.streak > 1 ? ` · 🔥 ${s.streak} in a row` : ''}</p><p>You're in ${ordinal(s.rank)} place</p></div>`;
+    return `<div class="fb bad"><div class="big">${answered ? 'Oops!' : 'Too slow! ⏰'}</div><p>The answer was ${esc(q.options[s.correct])}</p><p>You're in ${ordinal(s.rank)} place</p></div>`;
   }
+  if (q.kind === 'text') return `<div class="fb meh"><div class="big">👀</div><p>Answers are up on the big screen</p></div>`;
+  if (!answered) return `<div class="fb meh"><div class="big">Missed it 👀</div><p>Get the next one!</p></div>`;
+  if (q.kind === 'award' && iWon()) return `<div class="fb gold"><div class="big">You won! 👑</div><p>The girls voted for you</p></div>`;
+  const c = s.counts || [], total = c.reduce((a, b) => a + b, 0), max = Math.max(...c), n = c[mine] || 0;
+  if (total <= 1) return `<div class="fb meh"><div class="big">Vote counted ✓</div></div>`;
+  if (n === total) return `<div class="fb good"><div class="big">Everyone agrees! 💯</div><p>You're all on the same page</p></div>`;
+  if (n === 1) return `<div class="fb gold"><div class="big">Unique queen 🦄</div><p>Only you picked ${esc(q.options[mine])}</p></div>`;
+  if (n === max) return `<div class="fb good"><div class="big">With the majority 💅</div><p>${n - 1} other${n === 2 ? '' : 's'} agreed with you</p></div>`;
+  return `<div class="fb meh"><div class="big">Hot take! 🌶️</div><p>Only ${n - 1} other${n === 2 ? '' : 's'} agreed with you</p></div>`;
+}
+const ordinal = n => n ? n + (['th', 'st', 'nd', 'rd'][(n % 100 > 10 && n % 100 < 14) ? 0 : n % 10 < 4 ? n % 10 : 0] || 'th') : '–';
+
+function results() {
+  const q = s.question, host = s.host;
+  let o = '';
+  if (!host) o += myFeedback(q);
+  o += `<section class="card"><div class="qhead"><div><b style="color:var(--pink)">${esc(q.game)}</b><div class="small muted">Question ${s.index} of ${s.total}</div></div></div>
+  <div class="qtext" style="padding:10px 0;font-size:clamp(20px,3.2vw,34px)">${esc(q.text)}</div>`;
+  if (q.kind === 'text') o += `<div class="notes">${(s.responses || []).map((x, i) => `<div style="animation-delay:${i * .12}s">${esc(x)}</div>`).join('') || '<p class="muted">No answers this time.</p>'}</div>`;
+  else {
+    o += chart(q, q.options);
+    if (host) o += `<div class="headline">${headline(q)}</div>`;
+    if (q.kind === 'quiz' && s.fastest) o += `<div class="callout">⚡ Fastest finger: <span style="font-size:24px">${esc(s.fastest.a)}</span> ${esc(s.fastest.n)} <span class="muted">(${s.fastest.s}s)</span></div>`;
+  }
+  if (s.note) o += `<div class="note">${esc(s.note)}</div>`;
+  if (host) o += `<div class="hostbar"><b>${s.answered} / ${s.count} answered</b><div class="row"><button class="ghost" id="end">End game</button><button id="next">${s.index >= s.total ? 'Final results 🏆' : 'Next question →'}</button></div></div>`;
+  else o += `<p class="center muted small">Waiting for the next question…</p>`;
   o += '</section>';
-  if (res && q.kind === 'quiz') o += board(5);
+  if (q.kind === 'quiz') o += board(host ? 5 : 3, true);
   return o;
 }
 
-function board(n) {
+function board(n, withMoves) {
   const lb = (s.leaderboard || []).filter(p => p.score > 0);
   if (!lb.length) return '';
-  return `<section class="card"><h3>Leaderboard</h3>${lb.slice(0, n).map((p, i) => `<div class="score"><span>${i + 1}. ${esc(p.name)}${p.streak > 1 ? ' 🔥' + p.streak : ''}</span><b>${p.score}</b></div>`).join('')}</section>`;
+  const prev = [...lb].sort((a, b) => (b.score - b.last) - (a.score - a.last)).map(p => p.name);
+  return `<section class="card lb"><h3>🏆 Leaderboard</h3>${lb.slice(0, n).map((p, i) => {
+    const mv = prev.indexOf(p.name) - i;
+    return `<div class="row2${p.name === s.me ? ' me' : ''}" style="animation-delay:${.15 + i * .1}s"><span class="rk">${i + 1}</span><span class="av">${esc(p.avatar)}</span><span>${esc(p.name)}${p.streak > 1 ? ' 🔥' + p.streak : ''}</span>
+    ${withMoves ? `${p.last ? `<span class="plus">+${p.last}</span>` : '<span></span>'}<span class="mv ${mv > 0 ? 'up' : mv < 0 ? 'down' : ''}">${mv > 0 ? '▲' + mv : mv < 0 ? '▼' + -mv : ''}</span>` : '<span></span><span></span>'}
+    <b data-count="${p.score}" data-from="${withMoves ? p.score - p.last : 0}">${p.score}</b></div>`;
+  }).join('')}${!s.host && s.rank > n ? `<p class="muted small center" style="margin:10px 0 0">You're in ${ordinal(s.rank)} place with ${s.score} points</p>` : ''}</section>`;
 }
 
 function finished() {
   const lb = (s.leaderboard || []).filter(p => p.score > 0), top = lb.slice(0, 3);
   const picks = (s.winners || []).filter(w => w.recap);
-  let o = `<section class="card center"><h1>That's a wrap!</h1><p class="muted">Thanks for playing, girls. Good night and God bless.</p>`;
-  if (top.length) o += `<div class="podium">${[1, 0, 2].filter(i => top[i]).map(i => `<div class="p${i + 1}">${esc(top[i].name)}<div class="small muted">${top[i].score} pts</div><span>${i + 1}</span></div>`).join('')}</div>`;
+  let o = '';
+  if (!s.host && s.score > 0) o += `<div class="fb ${s.rank <= 3 ? 'gold' : 'meh'}"><div class="big">${['', '🥇 1st place!', '🥈 2nd place!', '🥉 3rd place!'][s.rank] || 'You finished ' + ordinal(s.rank)}</div><p>${s.score} points</p></div>`;
+  o += `<section class="card center"><h1>${top.length ? 'And the winners are…' : "That's a wrap!"}</h1>`;
+  if (top.length) o += `<div class="podium">${[1, 0, 2].filter(i => top[i]).map(i => `<div class="p${i + 1}"><span class="av">${esc(top[i].avatar)}</span><div class="nm">${esc(top[i].name)}</div><div class="small muted nm">${top[i].score} pts</div><div class="blk">${i + 1}</div></div>`).join('')}</div>`;
+  o += `<p class="muted fadeup" style="animation-delay:${top.length ? 3 : 0}s">Thanks for playing, girls. Good night and God bless 💗</p>`;
   if (s.host) o += `<div class="row" style="justify-content:center;margin-top:16px"><button id="again">Play again with the same girls</button><button class="ghost" id="newroom">New room</button></div>`;
   o += '</section>';
-  if (lb.length) o += board(50);
+  if (lb.length) o += board(50, false);
   if (picks.length) o += `<section class="card"><h3>The group has spoken</h3>${picks.map(w => `<div class="score"><span>${esc(w.question)}</span><b>${esc(w.choices.join(' / '))}</b></div>`).join('')}</section>`;
   return o;
 }
 
+function countUp() {
+  document.querySelectorAll('[data-count]').forEach(el => {
+    const to = +el.dataset.count, from = +(el.dataset.from || 0), t0 = performance.now(), dur = 1100;
+    if (to === from) { el.textContent = to; return }
+    const step = t => { const k = Math.min(1, (t - t0) / dur), e = 1 - (1 - k) ** 3; el.textContent = Math.round(from + (to - from) * e); if (k < 1) requestAnimationFrame(step) };
+    requestAnimationFrame(step);
+  });
+}
+
 function wireGame() {
   document.querySelectorAll('[data-vote]').forEach(b => b.onclick = () => vote(+b.dataset.vote));
+  document.querySelectorAll('[data-rx]').forEach(b => b.onclick = () => react(b.dataset.rx));
   document.querySelectorAll('[data-kick]').forEach(b => b.onclick = () => { if (confirm('Remove ' + b.dataset.kick + ' from the room?')) act('kick', {name: b.dataset.kick}) });
   const on = (id, f) => { const e = $(id); if (e) e.onclick = f };
   on('reveal', () => act('reveal'));
@@ -361,21 +666,21 @@ function wireGame() {
   const r = $('resp'); if (r) r.oninput = () => draft = r.value;
   on('copy', async () => { try { await navigator.clipboard.writeText(joinLink()); $('copy').textContent = 'Copied!' } catch { prompt('Copy this link:', joinLink()) } });
   if ($('qr') && window.QRCode) new QRCode($('qr'), {text: joinLink(), width: 360, height: 360, correctLevel: QRCode.CorrectLevel.M});
+  countUp();
   if ($('start')) {
     const upd = () => { const n = document.querySelectorAll('[data-game]:checked').length; $('selcount').textContent = n ? n + ' game' + (n > 1 ? 's' : '') + ' selected' : 'Pick at least one game'; $('start').disabled = !n };
     const store = () => {
       prefs.games = [...document.querySelectorAll('[data-game]:checked')].map(x => x.dataset.game);
-      prefs.seconds = +$('secs').value; prefs.per_game = +$('per').value; prefs.shuffle = $('shuf').checked; prefs.auto = $('auto').checked;
+      prefs.seconds = +$('secs').value; prefs.per_game = +$('per').value; prefs.shuffle = $('shuf').checked; prefs.auto = $('auto').checked; prefs.voters = $('vot').checked;
       save(PKEY, prefs); upd();
     };
-    document.querySelectorAll('[data-game],#secs,#per,#shuf,#auto').forEach(e => e.onchange = store);
+    document.querySelectorAll('[data-game],#secs,#per,#shuf,#auto,#vot').forEach(e => e.onchange = store);
     on('all', () => { document.querySelectorAll('[data-game]').forEach(x => x.checked = true); store() });
     on('none', () => { document.querySelectorAll('[data-game]').forEach(x => x.checked = false); store() });
-    on('start', () => { store(); act('start', {games: prefs.games, seconds: prefs.seconds, per_game: prefs.per_game, shuffle: prefs.shuffle}) });
+    on('start', () => { store(); Snd.init(); act('start', {games: prefs.games, seconds: prefs.seconds, per_game: prefs.per_game, shuffle: prefs.shuffle, show_voters: prefs.voters}) });
     upd();
   }
 }
-
 /* ---------- editor ---------- */
 let adm = {pin: sessionStorage.getItem('hgn-pin') || '', games: [], cur: null, dirty: false, view: 'list'};
 
@@ -515,7 +820,7 @@ addEventListener('beforeunload', e => { if (adm.dirty) e.preventDefault() });
 /* ---------- routing ---------- */
 async function route() {
   nav();
-  if (location.hash === '#edit') { clearTimeout(pollT); return renderEdit() }
+  if (location.hash === '#edit') { clearTimeout(pollT); document.body.classList.remove('hasrx'); return renderEdit() }
   if (session) { renderGame(); poll() }
   else { clearTimeout(pollT); renderHome() }
 }
