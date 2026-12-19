@@ -1,0 +1,1959 @@
+[
+ {
+  "id": "flags",
+  "name": "Red Flag, Green Flag or Pray About It?",
+  "description": "The 24 scenarios you picked. No wrong answers.",
+  "sort": 1,
+  "host_clue": false,
+  "recap": false,
+  "questions": [
+   {
+    "text": "He says God told him you're his wife, but God hasn't told you.",
+    "options": [
+     "🚩 Red flag",
+     "💚 Green flag",
+     "🤎 Beige flag",
+     "🙏 Pray about it"
+    ],
+    "kind": "poll"
+   },
+   {
+    "text": "He leads Bible study but never apologizes.",
+    "options": [
+     "🚩 Red flag",
+     "💚 Green flag",
+     "🤎 Beige flag",
+     "🙏 Pray about it"
+    ],
+    "kind": "poll"
+   },
+   {
+    "text": "He asks to pray with you before your first date.",
+    "options": [
+     "🚩 Red flag",
+     "💚 Green flag",
+     "🤎 Beige flag",
+     "🙏 Pray about it"
+    ],
+    "kind": "poll"
+   },
+   {
+    "text": "He only attends church when you're attending.",
+    "options": [
+     "🚩 Red flag",
+     "💚 Green flag",
+     "🤎 Beige flag",
+     "🙏 Pray about it"
+    ],
+    "kind": "poll"
+   },
+   {
+    "text": "He has a female prayer partner.",
+    "options": [
+     "🚩 Red flag",
+     "💚 Green flag",
+     "🤎 Beige flag",
+     "🙏 Pray about it"
+    ],
+    "kind": "poll"
+   },
+   {
+    "text": "He says he's waiting on God's timing but won't define the relationship.",
+    "options": [
+     "🚩 Red flag",
+     "💚 Green flag",
+     "🤎 Beige flag",
+     "🙏 Pray about it"
+    ],
+    "kind": "poll"
+   },
+   {
+    "text": "He sends you scriptures instead of good morning texts.",
+    "options": [
+     "🚩 Red flag",
+     "💚 Green flag",
+     "🤎 Beige flag",
+     "🙏 Pray about it"
+    ],
+    "kind": "poll"
+   },
+   {
+    "text": "He uses scripture to win every argument.",
+    "options": [
+     "🚩 Red flag",
+     "💚 Green flag",
+     "🤎 Beige flag",
+     "🙏 Pray about it"
+    ],
+    "kind": "poll"
+   },
+   {
+    "text": "He invites you to church for your first date.",
+    "options": [
+     "🚩 Red flag",
+     "💚 Green flag",
+     "🤎 Beige flag",
+     "🙏 Pray about it"
+    ],
+    "kind": "poll"
+   },
+   {
+    "text": "He is still friends with his ex from church.",
+    "options": [
+     "🚩 Red flag",
+     "💚 Green flag",
+     "🤎 Beige flag",
+     "🙏 Pray about it"
+    ],
+    "kind": "poll"
+   },
+   {
+    "text": "He holds himself accountable to a spiritual mentor.",
+    "options": [
+     "🚩 Red flag",
+     "💚 Green flag",
+     "🤎 Beige flag",
+     "🙏 Pray about it"
+    ],
+    "kind": "poll"
+   },
+   {
+    "text": "He's your type in every way, but you don't share the same faith.",
+    "options": [
+     "🚩 Red flag",
+     "💚 Green flag",
+     "🤎 Beige flag",
+     "🙏 Pray about it"
+    ],
+    "kind": "poll"
+   },
+   {
+    "text": "Your friend says 'I'll pray for you' but never checks on you.",
+    "options": [
+     "🚩 Red flag",
+     "💚 Green flag",
+     "🤎 Beige flag",
+     "🙏 Pray about it"
+    ],
+    "kind": "poll"
+   },
+   {
+    "text": "She respectfully corrects you using scripture.",
+    "options": [
+     "🚩 Red flag",
+     "💚 Green flag",
+     "🤎 Beige flag",
+     "🙏 Pray about it"
+    ],
+    "kind": "poll"
+   },
+   {
+    "text": "She shares people's personal business as a prayer request.",
+    "options": [
+     "🚩 Red flag",
+     "💚 Green flag",
+     "🤎 Beige flag",
+     "🙏 Pray about it"
+    ],
+    "kind": "poll"
+   },
+   {
+    "text": "She holds you accountable even when you don't want to hear it.",
+    "options": [
+     "🚩 Red flag",
+     "💚 Green flag",
+     "🤎 Beige flag",
+     "🙏 Pray about it"
+    ],
+    "kind": "poll"
+   },
+   {
+    "text": "He takes hours to reply but watches all your stories.",
+    "options": [
+     "🚩 Red flag",
+     "💚 Green flag",
+     "🤎 Beige flag",
+     "🙏 Pray about it"
+    ],
+    "kind": "poll"
+   },
+   {
+    "text": "He asks to split the bill on the first date.",
+    "options": [
+     "🚩 Red flag",
+     "💚 Green flag",
+     "🤎 Beige flag",
+     "🙏 Pray about it"
+    ],
+    "kind": "poll"
+   },
+   {
+    "text": "He calls his mom every day.",
+    "options": [
+     "🚩 Red flag",
+     "💚 Green flag",
+     "🤎 Beige flag",
+     "🙏 Pray about it"
+    ],
+    "kind": "poll"
+   },
+   {
+    "text": "He doesn't post you on social media.",
+    "options": [
+     "🚩 Red flag",
+     "💚 Green flag",
+     "🤎 Beige flag",
+     "🙏 Pray about it"
+    ],
+    "kind": "poll"
+   },
+   {
+    "text": "Your friend posts a bad picture of you because she looks good.",
+    "options": [
+     "🚩 Red flag",
+     "💚 Green flag",
+     "🤎 Beige flag",
+     "🙏 Pray about it"
+    ],
+    "kind": "poll"
+   },
+   {
+    "text": "He has no social media accounts.",
+    "options": [
+     "🚩 Red flag",
+     "💚 Green flag",
+     "🤎 Beige flag",
+     "🙏 Pray about it"
+    ],
+    "kind": "poll"
+   },
+   {
+    "text": "He asks your friends for advice on how to surprise you.",
+    "options": [
+     "🚩 Red flag",
+     "💚 Green flag",
+     "🤎 Beige flag",
+     "🙏 Pray about it"
+    ],
+    "kind": "poll"
+   },
+   {
+    "text": "He says he's not ready for a relationship but acts like your boyfriend.",
+    "options": [
+     "🚩 Red flag",
+     "💚 Green flag",
+     "🤎 Beige flag",
+     "🙏 Pray about it"
+    ],
+    "kind": "poll"
+   }
+  ]
+ },
+ {
+  "id": "bibledating",
+  "name": "If Bible Characters Were Dating Today",
+  "description": "Red flag, green flag or pray about it, Bible edition. The reference shows after the vote.",
+  "sort": 2,
+  "host_clue": false,
+  "recap": false,
+  "questions": [
+   {
+    "text": "Jacob worked seven years for Rachel, then agreed to work seven more.",
+    "kind": "poll",
+    "options": [
+     "🚩 Red flag",
+     "💚 Green flag",
+     "🤎 Beige flag",
+     "🙏 Pray about it"
+    ],
+    "note": "Genesis 29"
+   },
+   {
+    "text": "Boaz made sure Ruth had food and was protected.",
+    "kind": "poll",
+    "options": [
+     "🚩 Red flag",
+     "💚 Green flag",
+     "🤎 Beige flag",
+     "🙏 Pray about it"
+    ],
+    "note": "Ruth 2"
+   },
+   {
+    "text": "Solomon had 700 wives and 300 concubines.",
+    "kind": "poll",
+    "options": [
+     "🚩 Red flag",
+     "💚 Green flag",
+     "🤎 Beige flag",
+     "🙏 Pray about it"
+    ],
+    "note": "1 Kings 11:3"
+   },
+   {
+    "text": "Adam blamed Eve when God confronted him.",
+    "kind": "poll",
+    "options": [
+     "🚩 Red flag",
+     "💚 Green flag",
+     "🤎 Beige flag",
+     "🙏 Pray about it"
+    ],
+    "note": "Genesis 3:12"
+   },
+   {
+    "text": "Isaac and Rebekah got married the day they met.",
+    "kind": "poll",
+    "options": [
+     "🚩 Red flag",
+     "💚 Green flag",
+     "🤎 Beige flag",
+     "🙏 Pray about it"
+    ],
+    "note": "Genesis 24"
+   },
+   {
+    "text": "Samson kept entertaining Delilah despite the warning signs.",
+    "kind": "poll",
+    "options": [
+     "🚩 Red flag",
+     "💚 Green flag",
+     "🤎 Beige flag",
+     "🙏 Pray about it"
+    ],
+    "note": "Judges 16"
+   },
+   {
+    "text": "Peter cut off someone's ear while defending Jesus.",
+    "kind": "poll",
+    "options": [
+     "🚩 Red flag",
+     "💚 Green flag",
+     "🤎 Beige flag",
+     "🙏 Pray about it"
+    ],
+    "note": "John 18:10"
+   },
+   {
+    "text": "Joseph planned to end his engagement quietly to protect Mary's dignity.",
+    "kind": "poll",
+    "options": [
+     "🚩 Red flag",
+     "💚 Green flag",
+     "🤎 Beige flag",
+     "🙏 Pray about it"
+    ],
+    "note": "Matthew 1:19"
+   },
+   {
+    "text": "Ruth made the first move with Boaz.",
+    "kind": "poll",
+    "options": [
+     "🚩 Red flag",
+     "💚 Green flag",
+     "🤎 Beige flag",
+     "🙏 Pray about it"
+    ],
+    "note": "Ruth 3"
+   },
+   {
+    "text": "David danced so passionately before God that his wife was embarrassed.",
+    "kind": "poll",
+    "options": [
+     "🚩 Red flag",
+     "💚 Green flag",
+     "🤎 Beige flag",
+     "🙏 Pray about it"
+    ],
+    "note": "2 Samuel 6"
+   }
+  ]
+ },
+ {
+  "id": "delulu",
+  "name": "Delulu or Discernment?",
+  "description": "Signs, wisdom and wishful thinking.",
+  "sort": 3,
+  "host_clue": false,
+  "recap": false,
+  "questions": [
+   {
+    "text": "He liked your Instagram story immediately after you prayed for a husband.",
+    "options": [
+     "🤡 Delulu",
+     "✨ Discernment",
+     "🙏 Keep praying"
+    ],
+    "kind": "poll"
+   },
+   {
+    "text": "You both opened your Bibles to the same scripture.",
+    "options": [
+     "🤡 Delulu",
+     "✨ Discernment",
+     "🙏 Keep praying"
+    ],
+    "kind": "poll"
+   },
+   {
+    "text": "You dreamed about him three nights in a row.",
+    "options": [
+     "🤡 Delulu",
+     "✨ Discernment",
+     "🙏 Keep praying"
+    ],
+    "kind": "poll"
+   },
+   {
+    "text": "You feel uneasy about someone even though they seem perfect.",
+    "options": [
+     "🤡 Delulu",
+     "✨ Discernment",
+     "🙏 Keep praying"
+    ],
+    "kind": "poll"
+   },
+   {
+    "text": "The pastor preached about marriage while your crush was sitting next to you.",
+    "options": [
+     "🤡 Delulu",
+     "✨ Discernment",
+     "🙏 Keep praying"
+    ],
+    "kind": "poll"
+   },
+   {
+    "text": "You've prayed about a relationship, but trusted friends have concerns.",
+    "options": [
+     "🤡 Delulu",
+     "✨ Discernment",
+     "🙏 Keep praying"
+    ],
+    "kind": "poll"
+   },
+   {
+    "text": "His birthday is the same as your favorite Bible verse.",
+    "options": [
+     "🤡 Delulu",
+     "✨ Discernment",
+     "🙏 Keep praying"
+    ],
+    "kind": "poll"
+   },
+   {
+    "text": "He consistently demonstrates the qualities you've been praying for.",
+    "options": [
+     "🤡 Delulu",
+     "✨ Discernment",
+     "🙏 Keep praying"
+    ],
+    "kind": "poll"
+   },
+   {
+    "text": "You keep seeing his name everywhere.",
+    "options": [
+     "🤡 Delulu",
+     "✨ Discernment",
+     "🙏 Keep praying"
+    ],
+    "kind": "poll"
+   },
+   {
+    "text": "If you don't get one job, you decide God wants you to start a business.",
+    "options": [
+     "🤡 Delulu",
+     "✨ Discernment",
+     "🙏 Keep praying"
+    ],
+    "kind": "poll"
+   },
+   {
+    "text": "You feel peaceful about a difficult decision.",
+    "options": [
+     "🤡 Delulu",
+     "✨ Discernment",
+     "🙏 Keep praying"
+    ],
+    "kind": "poll"
+   },
+   {
+    "text": "He's a worship leader, so you assume he's husband material.",
+    "options": [
+     "🤡 Delulu",
+     "✨ Discernment",
+     "🙏 Keep praying"
+    ],
+    "kind": "poll"
+   }
+  ]
+ },
+ {
+  "id": "profiles",
+  "name": "Bible Characters on a Dating App",
+  "description": "Guess the fictional profile.",
+  "sort": 4,
+  "host_clue": false,
+  "recap": false,
+  "questions": [
+   {
+    "text": "Strong guy. Great hair. Please respect my boundaries regarding haircuts.",
+    "options": [
+     "David",
+     "Samson",
+     "Jacob",
+     "Peter"
+    ],
+    "kind": "quiz",
+    "correct": 1
+   },
+   {
+    "text": "Wealthy landowner. Looking for a hardworking woman.",
+    "options": [
+     "Boaz",
+     "Isaac",
+     "Solomon",
+     "Noah"
+    ],
+    "kind": "quiz",
+    "correct": 0
+   },
+   {
+    "text": "Musician, poet, former shepherd and current king.",
+    "options": [
+     "Saul",
+     "Moses",
+     "David",
+     "Joseph"
+    ],
+    "kind": "quiz",
+    "correct": 2
+   },
+   {
+    "text": "Willing to work 14 years for love.",
+    "options": [
+     "Isaac",
+     "Joseph",
+     "Boaz",
+     "Jacob"
+    ],
+    "kind": "quiz",
+    "correct": 3
+   },
+   {
+    "text": "Wise, wealthy and very complicated relationship history.",
+    "options": [
+     "Solomon",
+     "David",
+     "Abraham",
+     "Peter"
+    ],
+    "kind": "quiz",
+    "correct": 0
+   },
+   {
+    "text": "Excellent fisherman. Occasionally impulsive.",
+    "options": [
+     "Paul",
+     "Peter",
+     "Moses",
+     "Samson"
+    ],
+    "kind": "quiz",
+    "correct": 1
+   },
+   {
+    "text": "Animal lover. Experienced boat builder.",
+    "options": [
+     "Jonah",
+     "Joseph",
+     "Noah",
+     "Daniel"
+    ],
+    "kind": "quiz",
+    "correct": 2
+   },
+   {
+    "text": "Frequently travels for ministry. Happily single.",
+    "options": [
+     "Peter",
+     "Boaz",
+     "David",
+     "Paul"
+    ],
+    "kind": "quiz",
+    "correct": 3
+   },
+   {
+    "text": "Former Egyptian prince. Enjoys long walks in the wilderness.",
+    "options": [
+     "Moses",
+     "Joseph",
+     "Jacob",
+     "Saul"
+    ],
+    "kind": "quiz",
+    "correct": 0
+   },
+   {
+    "text": "Great at interpreting dreams. Fashionable coat enthusiast.",
+    "options": [
+     "Daniel",
+     "Joseph",
+     "David",
+     "Isaac"
+    ],
+    "kind": "quiz",
+    "correct": 1
+   }
+  ]
+ },
+ {
+  "id": "boaz",
+  "name": "Build Your Boaz",
+  "description": "Vote together to build the group’s ideal partner.",
+  "sort": 5,
+  "host_clue": false,
+  "recap": true,
+  "questions": [
+   {
+    "text": "Pick his profession",
+    "options": [
+     "Doctor",
+     "Engineer",
+     "Entrepreneur",
+     "Pastor"
+    ],
+    "kind": "poll"
+   },
+   {
+    "text": "Pick his personality",
+    "options": [
+     "Funny",
+     "Romantic",
+     "Intellectual",
+     "Adventurous"
+    ],
+    "kind": "poll"
+   },
+   {
+    "text": "Pick his ministry",
+    "options": [
+     "Worship",
+     "Teaching",
+     "Media",
+     "Hospitality"
+    ],
+    "kind": "poll"
+   },
+   {
+    "text": "Pick his love language",
+    "options": [
+     "Quality time",
+     "Gifts",
+     "Acts of service",
+     "Words of affirmation"
+    ],
+    "kind": "poll"
+   },
+   {
+    "text": "Pick his best skill",
+    "options": [
+     "Cooking",
+     "Singing",
+     "Dancing",
+     "Fixing things"
+    ],
+    "kind": "poll"
+   },
+   {
+    "text": "Pick your first date",
+    "options": [
+     "Church & brunch",
+     "Fancy dinner",
+     "Picnic",
+     "Bowling"
+    ],
+    "kind": "poll"
+   },
+   {
+    "text": "Pick his greatest strength",
+    "options": [
+     "Patience",
+     "Generosity",
+     "Wisdom",
+     "Discipline"
+    ],
+    "kind": "poll"
+   },
+   {
+    "text": "Pick his fashion style",
+    "options": [
+     "Old money",
+     "Streetwear",
+     "Corporate",
+     "Minimalist"
+    ],
+    "kind": "poll"
+   },
+   {
+    "text": "Pick your honeymoon",
+    "options": [
+     "Greece",
+     "Italy",
+     "Maldives",
+     "Switzerland"
+    ],
+    "kind": "poll"
+   },
+   {
+    "text": "Pick your Sunday routine",
+    "options": [
+     "Church & brunch",
+     "Church & naps",
+     "Hosting friends",
+     "Family activities"
+    ],
+    "kind": "poll"
+   },
+   {
+    "text": "Pick his most attractive quality",
+    "options": [
+     "Spiritual maturity",
+     "Emotional intelligence",
+     "Confidence",
+     "Sense of humor"
+    ],
+    "kind": "poll"
+   }
+  ]
+ },
+ {
+  "id": "scripture",
+  "name": "God Said or Girl Said?",
+  "description": "Is it a biblical quotation or a popular saying?",
+  "sort": 6,
+  "host_clue": false,
+  "recap": false,
+  "questions": [
+   {
+    "text": "Follow your heart.",
+    "options": [
+     "📖 In the Bible",
+     "💬 Not a Bible quote"
+    ],
+    "kind": "quiz",
+    "correct": 1
+   },
+   {
+    "text": "Guard your heart.",
+    "options": [
+     "📖 In the Bible",
+     "💬 Not a Bible quote"
+    ],
+    "kind": "quiz",
+    "correct": 0,
+    "note": "Proverbs 4:23"
+   },
+   {
+    "text": "Rejection is God's protection.",
+    "options": [
+     "📖 In the Bible",
+     "💬 Not a Bible quote"
+    ],
+    "kind": "quiz",
+    "correct": 1
+   },
+   {
+    "text": "Bad company corrupts good character.",
+    "options": [
+     "📖 In the Bible",
+     "💬 Not a Bible quote"
+    ],
+    "kind": "quiz",
+    "correct": 0,
+    "note": "1 Corinthians 15:33"
+   },
+   {
+    "text": "Your network is your net worth.",
+    "options": [
+     "📖 In the Bible",
+     "💬 Not a Bible quote"
+    ],
+    "kind": "quiz",
+    "correct": 1
+   },
+   {
+    "text": "A friend loves at all times.",
+    "options": [
+     "📖 In the Bible",
+     "💬 Not a Bible quote"
+    ],
+    "kind": "quiz",
+    "correct": 0,
+    "note": "Proverbs 17:17"
+   },
+   {
+    "text": "If it's meant to be, it will be.",
+    "options": [
+     "📖 In the Bible",
+     "💬 Not a Bible quote"
+    ],
+    "kind": "quiz",
+    "correct": 1
+   },
+   {
+    "text": "Be still, and know that I am God.",
+    "options": [
+     "📖 In the Bible",
+     "💬 Not a Bible quote"
+    ],
+    "kind": "quiz",
+    "correct": 0,
+    "note": "Psalm 46:10"
+   },
+   {
+    "text": "God gives His toughest battles to His strongest soldiers.",
+    "options": [
+     "📖 In the Bible",
+     "💬 Not a Bible quote"
+    ],
+    "kind": "quiz",
+    "correct": 1
+   },
+   {
+    "text": "Let your yes be yes and your no be no.",
+    "options": [
+     "📖 In the Bible",
+     "💬 Not a Bible quote"
+    ],
+    "kind": "quiz",
+    "correct": 0,
+    "note": "Matthew 5:37"
+   },
+   {
+    "text": "Comparison is the thief of joy.",
+    "options": [
+     "📖 In the Bible",
+     "💬 Not a Bible quote"
+    ],
+    "kind": "quiz",
+    "correct": 1
+   },
+   {
+    "text": "Love covers a multitude of sins.",
+    "options": [
+     "📖 In the Bible",
+     "💬 Not a Bible quote"
+    ],
+    "kind": "quiz",
+    "correct": 0,
+    "note": "1 Peter 4:8"
+   },
+   {
+    "text": "God helps those who help themselves.",
+    "options": [
+     "📖 In the Bible",
+     "💬 Not a Bible quote"
+    ],
+    "kind": "quiz",
+    "correct": 1
+   },
+   {
+    "text": "Iron sharpens iron.",
+    "options": [
+     "📖 In the Bible",
+     "💬 Not a Bible quote"
+    ],
+    "kind": "quiz",
+    "correct": 0,
+    "note": "Proverbs 27:17"
+   },
+   {
+    "text": "Cleanliness is next to godliness.",
+    "options": [
+     "📖 In the Bible",
+     "💬 Not a Bible quote"
+    ],
+    "kind": "quiz",
+    "correct": 1
+   },
+   {
+    "text": "Faith without works is dead.",
+    "options": [
+     "📖 In the Bible",
+     "💬 Not a Bible quote"
+    ],
+    "kind": "quiz",
+    "correct": 0,
+    "note": "James 2:26"
+   },
+   {
+    "text": "This too shall pass.",
+    "options": [
+     "📖 In the Bible",
+     "💬 Not a Bible quote"
+    ],
+    "kind": "quiz",
+    "correct": 1
+   },
+   {
+    "text": "Let go and let God.",
+    "options": [
+     "📖 In the Bible",
+     "💬 Not a Bible quote"
+    ],
+    "kind": "quiz",
+    "correct": 1
+   },
+   {
+    "text": "Perfect love casts out fear.",
+    "options": [
+     "📖 In the Bible",
+     "💬 Not a Bible quote"
+    ],
+    "kind": "quiz",
+    "correct": 0,
+    "note": "1 John 4:18"
+   },
+   {
+    "text": "Money is the root of all evil.",
+    "options": [
+     "📖 In the Bible",
+     "💬 Not a Bible quote"
+    ],
+    "kind": "quiz",
+    "correct": 1,
+    "note": "1 Timothy 6:10 refers to the love of money."
+   },
+   {
+    "text": "To everything there is a season.",
+    "options": [
+     "📖 In the Bible",
+     "💬 Not a Bible quote"
+    ],
+    "kind": "quiz",
+    "correct": 0,
+    "note": "Ecclesiastes 3:1"
+   },
+   {
+    "text": "Your gift will make room for you.",
+    "options": [
+     "📖 In the Bible",
+     "💬 Not a Bible quote"
+    ],
+    "kind": "quiz",
+    "correct": 0,
+    "note": "Proverbs 18:16"
+   },
+   {
+    "text": "When God closes a door, He opens a window.",
+    "options": [
+     "📖 In the Bible",
+     "💬 Not a Bible quote"
+    ],
+    "kind": "quiz",
+    "correct": 1
+   },
+   {
+    "text": "Weeping may endure for a night, but joy comes in the morning.",
+    "options": [
+     "📖 In the Bible",
+     "💬 Not a Bible quote"
+    ],
+    "kind": "quiz",
+    "correct": 0,
+    "note": "Psalm 30:5"
+   }
+  ]
+ },
+ {
+  "id": "rather",
+  "name": "Christian Girl Would You Rather?",
+  "description": "Choose your side.",
+  "sort": 7,
+  "host_clue": false,
+  "recap": false,
+  "questions": [
+   {
+    "text": "Would you rather…",
+    "options": [
+     "Attend a 5 AM prayer meeting",
+     "Attend an all-night vigil"
+    ],
+    "kind": "poll"
+   },
+   {
+    "text": "Would you rather…",
+    "options": [
+     "Marry a worship leader",
+     "Marry a Bible teacher"
+    ],
+    "kind": "poll"
+   },
+   {
+    "text": "Would you rather…",
+    "options": [
+     "Have a beautiful singing voice",
+     "Be an amazing preacher"
+    ],
+    "kind": "poll"
+   },
+   {
+    "text": "Would you rather…",
+    "options": [
+     "Witness the Red Sea parting",
+     "Witness Jesus walking on water"
+    ],
+    "kind": "poll"
+   },
+   {
+    "text": "Would you rather…",
+    "options": [
+     "Have Esther's courage",
+     "Have Solomon's wisdom"
+    ],
+    "kind": "poll"
+   },
+   {
+    "text": "Would you rather…",
+    "options": [
+     "Have dinner with Jesus",
+     "Spend a day with the disciples"
+    ],
+    "kind": "poll"
+   },
+   {
+    "text": "Would you rather…",
+    "options": [
+     "Know when you'll get married",
+     "Know what your career will look like"
+    ],
+    "kind": "poll"
+   },
+   {
+    "text": "Would you rather…",
+    "options": [
+     "Give up social media for 30 days",
+     "Give up your favorite food for 30 days"
+    ],
+    "kind": "poll"
+   },
+   {
+    "text": "Would you rather…",
+    "options": [
+     "Lead worship without preparation",
+     "Preach without preparation"
+    ],
+    "kind": "poll"
+   },
+   {
+    "text": "Would you rather…",
+    "options": [
+     "Have a small intimate wedding",
+     "Have a huge wedding celebration"
+    ],
+    "kind": "poll"
+   },
+   {
+    "text": "Would you rather…",
+    "options": [
+     "Marry someone who talks a lot",
+     "Marry someone who barely talks"
+    ],
+    "kind": "poll"
+   },
+   {
+    "text": "Would you rather…",
+    "options": [
+     "Receive flowers every week",
+     "Receive handwritten letters every week"
+    ],
+    "kind": "poll"
+   },
+   {
+    "text": "Would you rather…",
+    "options": [
+     "Have a Christian book club",
+     "Have a Christian travel group"
+    ],
+    "kind": "poll"
+   },
+   {
+    "text": "Would you rather…",
+    "options": [
+     "Be an excellent cook",
+     "Be an excellent baker"
+    ],
+    "kind": "poll"
+   }
+  ]
+ },
+ {
+  "id": "rather2",
+  "name": "Would You Rather? Girls' Night Edition",
+  "description": "Glam, money and big dreams. Pick a side.",
+  "sort": 8,
+  "host_clue": false,
+  "recap": false,
+  "questions": [
+   {
+    "text": "Would you rather…",
+    "kind": "poll",
+    "options": [
+     "Unlimited clothes",
+     "Unlimited shoes"
+    ]
+   },
+   {
+    "text": "Would you rather…",
+    "kind": "poll",
+    "options": [
+     "Free makeup for life",
+     "Free skincare for life"
+    ]
+   },
+   {
+    "text": "Would you rather…",
+    "kind": "poll",
+    "options": [
+     "$10,000 cash",
+     "An all-expenses-paid luxury vacation"
+    ]
+   },
+   {
+    "text": "Would you rather…",
+    "kind": "poll",
+    "options": [
+     "Give up makeup for a year",
+     "Give up social media for a year"
+    ]
+   },
+   {
+    "text": "Would you rather…",
+    "kind": "poll",
+    "options": [
+     "Always overdressed",
+     "Always underdressed"
+    ]
+   },
+   {
+    "text": "Would you rather…",
+    "kind": "poll",
+    "options": [
+     "Perfect hair every day",
+     "Perfect skin every day"
+    ]
+   },
+   {
+    "text": "Would you rather…",
+    "kind": "poll",
+    "options": [
+     "Read people's minds",
+     "See into the future"
+    ]
+   },
+   {
+    "text": "Would you rather…",
+    "kind": "poll",
+    "options": [
+     "Personal chef",
+     "Personal stylist"
+    ]
+   },
+   {
+    "text": "Would you rather…",
+    "kind": "poll",
+    "options": [
+     "Luxury handbag",
+     "Luxury vacation"
+    ]
+   },
+   {
+    "text": "Would you rather…",
+    "kind": "poll",
+    "options": [
+     "Marry your celebrity crush",
+     "Win $1 million"
+    ]
+   },
+   {
+    "text": "Would you rather…",
+    "kind": "poll",
+    "options": [
+     "Be able to sing perfectly",
+     "Be able to dance perfectly"
+    ]
+   },
+   {
+    "text": "Would you rather…",
+    "kind": "poll",
+    "options": [
+     "Relive your childhood",
+     "Skip five years into the future"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "boundaries",
+  "name": "Forgive, Confront or Create Boundaries?",
+  "description": "Choose your first response.",
+  "sort": 9,
+  "host_clue": false,
+  "recap": false,
+  "questions": [
+   {
+    "text": "Your friend forgets your birthday but remembers everyone else's.",
+    "options": [
+     "❤️ Forgive and move on",
+     "🗣️ Have a conversation",
+     "🚧 Create boundaries",
+     "🙏 Pray before responding"
+    ],
+    "kind": "poll"
+   },
+   {
+    "text": "Someone shares your confidential prayer request.",
+    "options": [
+     "❤️ Forgive and move on",
+     "🗣️ Have a conversation",
+     "🚧 Create boundaries",
+     "🙏 Pray before responding"
+    ],
+    "kind": "poll"
+   },
+   {
+    "text": "Your friend constantly compares her relationship to yours.",
+    "options": [
+     "❤️ Forgive and move on",
+     "🗣️ Have a conversation",
+     "🚧 Create boundaries",
+     "🙏 Pray before responding"
+    ],
+    "kind": "poll"
+   },
+   {
+    "text": "Someone apologizes but keeps doing the same thing.",
+    "options": [
+     "❤️ Forgive and move on",
+     "🗣️ Have a conversation",
+     "🚧 Create boundaries",
+     "🙏 Pray before responding"
+    ],
+    "kind": "poll"
+   },
+   {
+    "text": "Your friend starts dating someone she knew you liked.",
+    "options": [
+     "❤️ Forgive and move on",
+     "🗣️ Have a conversation",
+     "🚧 Create boundaries",
+     "🙏 Pray before responding"
+    ],
+    "kind": "poll"
+   },
+   {
+    "text": "Your friend corrects you in front of everyone.",
+    "options": [
+     "❤️ Forgive and move on",
+     "🗣️ Have a conversation",
+     "🚧 Create boundaries",
+     "🙏 Pray before responding"
+    ],
+    "kind": "poll"
+   },
+   {
+    "text": "Someone only contacts you when they need something.",
+    "options": [
+     "❤️ Forgive and move on",
+     "🗣️ Have a conversation",
+     "🚧 Create boundaries",
+     "🙏 Pray before responding"
+    ],
+    "kind": "poll"
+   },
+   {
+    "text": "Your friend doesn't invite you to an important celebration.",
+    "options": [
+     "❤️ Forgive and move on",
+     "🗣️ Have a conversation",
+     "🚧 Create boundaries",
+     "🙏 Pray before responding"
+    ],
+    "kind": "poll"
+   },
+   {
+    "text": "Someone borrows your clothes and never returns them.",
+    "options": [
+     "❤️ Forgive and move on",
+     "🗣️ Have a conversation",
+     "🚧 Create boundaries",
+     "🙏 Pray before responding"
+    ],
+    "kind": "poll"
+   },
+   {
+    "text": "Your friend disagrees with your interpretation of scripture.",
+    "options": [
+     "❤️ Forgive and move on",
+     "🗣️ Have a conversation",
+     "🚧 Create boundaries",
+     "🙏 Pray before responding"
+    ],
+    "kind": "poll"
+   },
+   {
+    "text": "Someone makes jokes about your season of singleness.",
+    "options": [
+     "❤️ Forgive and move on",
+     "🗣️ Have a conversation",
+     "🚧 Create boundaries",
+     "🙏 Pray before responding"
+    ],
+    "kind": "poll"
+   },
+   {
+    "text": "Your friend tells you a difficult truth that you needed to hear.",
+    "options": [
+     "❤️ Forgive and move on",
+     "🗣️ Have a conversation",
+     "🚧 Create boundaries",
+     "🙏 Pray before responding"
+    ],
+    "kind": "poll"
+   }
+  ]
+ },
+ {
+  "id": "starter",
+  "name": "Christian Girl Starter Pack",
+  "description": "Which one are you?",
+  "sort": 10,
+  "host_clue": false,
+  "recap": false,
+  "questions": [
+   {
+    "text": "What's in your church bag?",
+    "options": [
+     "Five highlighters",
+     "Snacks",
+     "Just my phone",
+     "Everything imaginable"
+    ],
+    "kind": "poll"
+   },
+   {
+    "text": "What's your prayer style?",
+    "options": [
+     "Silent",
+     "Loud and passionate",
+     "Journaling",
+     "Walking around"
+    ],
+    "kind": "poll"
+   },
+   {
+    "text": "What distracts you during service?",
+    "options": [
+     "Hunger",
+     "Notifications",
+     "Cute guy",
+     "My own thoughts"
+    ],
+    "kind": "poll"
+   },
+   {
+    "text": "What's your favorite church activity?",
+    "options": [
+     "Worship",
+     "Sermon",
+     "Fellowship",
+     "Food afterward"
+    ],
+    "kind": "poll"
+   },
+   {
+    "text": "What's your Bible study weakness?",
+    "options": [
+     "Arriving late",
+     "Talking too much",
+     "Forgetting homework",
+     "Falling asleep"
+    ],
+    "kind": "poll"
+   },
+   {
+    "text": "What's your favorite worship moment?",
+    "options": [
+     "Spontaneous worship",
+     "Old hymns",
+     "Choir",
+     "Acoustic worship"
+    ],
+    "kind": "poll"
+   },
+   {
+    "text": "How do you share a testimony?",
+    "options": [
+     "Straight to the point",
+     "Full backstory",
+     "Through tears",
+     "Dramatic reenactments"
+    ],
+    "kind": "poll"
+   },
+   {
+    "text": "The pastor says “one last thing.” What do you do?",
+    "options": [
+     "Pack my bag",
+     "Keep listening",
+     "Check the time",
+     "Accept my fate"
+    ],
+    "kind": "poll"
+   }
+  ]
+ },
+ {
+  "id": "flags2",
+  "name": "Red Flag, Green Flag: Bonus Scenarios",
+  "description": "The rest of the Round 4 scenarios, if you want more.",
+  "sort": 11,
+  "host_clue": false,
+  "recap": false,
+  "questions": [
+   {
+    "text": "He fasts and prays before making major decisions.",
+    "kind": "poll",
+    "options": [
+     "🚩 Red flag",
+     "💚 Green flag",
+     "🤎 Beige flag",
+     "🙏 Pray about it"
+    ]
+   },
+   {
+    "text": "He takes notes during every sermon.",
+    "kind": "poll",
+    "options": [
+     "🚩 Red flag",
+     "💚 Green flag",
+     "🤎 Beige flag",
+     "🙏 Pray about it"
+    ]
+   },
+   {
+    "text": "She brings food to Bible study every week.",
+    "kind": "poll",
+    "options": [
+     "🚩 Red flag",
+     "💚 Green flag",
+     "🤎 Beige flag",
+     "🙏 Pray about it"
+    ]
+   },
+   {
+    "text": "She turns every Bible study discussion into a marriage discussion.",
+    "kind": "poll",
+    "options": [
+     "🚩 Red flag",
+     "💚 Green flag",
+     "🤎 Beige flag",
+     "🙏 Pray about it"
+    ]
+   },
+   {
+    "text": "She sends you a 15-minute sermon at 6 AM.",
+    "kind": "poll",
+    "options": [
+     "🚩 Red flag",
+     "💚 Green flag",
+     "🤎 Beige flag",
+     "🙏 Pray about it"
+    ]
+   },
+   {
+    "text": "She celebrates your answered prayers while waiting for her own.",
+    "kind": "poll",
+    "options": [
+     "🚩 Red flag",
+     "💚 Green flag",
+     "🤎 Beige flag",
+     "🙏 Pray about it"
+    ]
+   },
+   {
+    "text": "She disappears from the group whenever she gets a boyfriend.",
+    "kind": "poll",
+    "options": [
+     "🚩 Red flag",
+     "💚 Green flag",
+     "🤎 Beige flag",
+     "🙏 Pray about it"
+    ]
+   },
+   {
+    "text": "She says \"The Lord is leading me\" every time she cancels plans.",
+    "kind": "poll",
+    "options": [
+     "🚩 Red flag",
+     "💚 Green flag",
+     "🤎 Beige flag",
+     "🙏 Pray about it"
+    ]
+   },
+   {
+    "text": "She highlights almost every verse in her Bible.",
+    "kind": "poll",
+    "options": [
+     "🚩 Red flag",
+     "💚 Green flag",
+     "🤎 Beige flag",
+     "🙏 Pray about it"
+    ]
+   },
+   {
+    "text": "She prays with you instead of encouraging you to seek revenge.",
+    "kind": "poll",
+    "options": [
+     "🚩 Red flag",
+     "💚 Green flag",
+     "🤎 Beige flag",
+     "🙏 Pray about it"
+    ]
+   },
+   {
+    "text": "She always has a testimony, even when Bible study is about to end.",
+    "kind": "poll",
+    "options": [
+     "🚩 Red flag",
+     "💚 Green flag",
+     "🤎 Beige flag",
+     "🙏 Pray about it"
+    ]
+   },
+   {
+    "text": "She treats serving in church like a competition.",
+    "kind": "poll",
+    "options": [
+     "🚩 Red flag",
+     "💚 Green flag",
+     "🤎 Beige flag",
+     "🙏 Pray about it"
+    ]
+   },
+   {
+    "text": "She remembers the things you've asked her to pray about.",
+    "kind": "poll",
+    "options": [
+     "🚩 Red flag",
+     "💚 Green flag",
+     "🤎 Beige flag",
+     "🙏 Pray about it"
+    ]
+   },
+   {
+    "text": "He remembers your regular food order.",
+    "kind": "poll",
+    "options": [
+     "🚩 Red flag",
+     "💚 Green flag",
+     "🤎 Beige flag",
+     "🙏 Pray about it"
+    ]
+   },
+   {
+    "text": "He has a female best friend.",
+    "kind": "poll",
+    "options": [
+     "🚩 Red flag",
+     "💚 Green flag",
+     "🤎 Beige flag",
+     "🙏 Pray about it"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "feud",
+  "name": "Bible Study Family Feud",
+  "description": "Submit a guess; host reveals sample answers (not survey-ranked).",
+  "sort": 12,
+  "host_clue": false,
+  "recap": false,
+  "questions": [
+   {
+    "text": "Name something people do during a long sermon.",
+    "kind": "text",
+    "note": "Sleep • check time • take notes"
+   },
+   {
+    "text": "Name something Christian singles pray for.",
+    "kind": "text",
+    "note": "Marriage • patience • discernment"
+   },
+   {
+    "text": "Name something in a church girl's bag.",
+    "kind": "text",
+    "note": "Bible • lip gloss • notebook • gum"
+   },
+   {
+    "text": "Name a reason someone arrives late to church.",
+    "kind": "text",
+    "note": "Outfit • oversleeping • traffic"
+   },
+   {
+    "text": "Name a popular Bible story children learn.",
+    "kind": "text",
+    "note": "Noah’s ark • David and Goliath • Jonah"
+   },
+   {
+    "text": "Name something Christians say when they don't know what to do.",
+    "kind": "text",
+    "note": "Pray about it • trust God • wait on God"
+   },
+   {
+    "text": "Name something people give up when fasting.",
+    "kind": "text",
+    "note": "Food • social media • sweets"
+   },
+   {
+    "text": "Name a popular Christian wedding scripture.",
+    "kind": "text",
+    "note": "1 Corinthians 13 • Ecclesiastes 4:9–12"
+   },
+   {
+    "text": "Name something that happens at a women's conference.",
+    "kind": "text",
+    "note": "Worship • crying • prayer • pictures"
+   },
+   {
+    "text": "Name something a Christian girl wants in a husband.",
+    "kind": "text",
+    "note": "Loves God • kindness • loyalty • maturity"
+   }
+  ]
+ },
+ {
+  "id": "charades",
+  "name": "Bible Charades",
+  "description": "Host privately shows an actor the clue. Everyone else guesses on their phone.",
+  "sort": 13,
+  "host_clue": true,
+  "recap": false,
+  "questions": [
+   {
+    "text": "Act it out! Guess the Bible scene. (1)",
+    "kind": "text",
+    "note": "David fighting Goliath"
+   },
+   {
+    "text": "Act it out! Guess the Bible scene. (2)",
+    "kind": "text",
+    "note": "Peter denying Jesus"
+   },
+   {
+    "text": "Act it out! Guess the Bible scene. (3)",
+    "kind": "text",
+    "note": "Jonah being swallowed by a fish"
+   },
+   {
+    "text": "Act it out! Guess the Bible scene. (4)",
+    "kind": "text",
+    "note": "Balaam’s donkey speaking"
+   },
+   {
+    "text": "Act it out! Guess the Bible scene. (5)",
+    "kind": "text",
+    "note": "Noah building the ark"
+   },
+   {
+    "text": "Act it out! Guess the Bible scene. (6)",
+    "kind": "text",
+    "note": "Jacob wrestling through the night"
+   },
+   {
+    "text": "Act it out! Guess the Bible scene. (7)",
+    "kind": "text",
+    "note": "Moses parting the Red Sea"
+   },
+   {
+    "text": "Act it out! Guess the Bible scene. (8)",
+    "kind": "text",
+    "note": "Zacchaeus climbing a tree"
+   },
+   {
+    "text": "Act it out! Guess the Bible scene. (9)",
+    "kind": "text",
+    "note": "Samson getting his hair cut"
+   },
+   {
+    "text": "Act it out! Guess the Bible scene. (10)",
+    "kind": "text",
+    "note": "Martha complaining about Mary"
+   },
+   {
+    "text": "Act it out! Guess the Bible scene. (11)",
+    "kind": "text",
+    "note": "Jesus walking on water"
+   },
+   {
+    "text": "Act it out! Guess the Bible scene. (12)",
+    "kind": "text",
+    "note": "The walls of Jericho falling"
+   },
+   {
+    "text": "Act it out! Guess the Bible scene. (13)",
+    "kind": "text",
+    "note": "Adam and Eve eating the fruit"
+   },
+   {
+    "text": "Act it out! Guess the Bible scene. (14)",
+    "kind": "text",
+    "note": "The disciples falling asleep while Jesus prayed"
+   },
+   {
+    "text": "Act it out! Guess the Bible scene. (15)",
+    "kind": "text",
+    "note": "Daniel in the lions’ den"
+   },
+   {
+    "text": "Act it out! Guess the Bible scene. (16)",
+    "kind": "text",
+    "note": "Eutychus falling asleep during Paul’s sermon"
+   }
+  ]
+ },
+ {
+  "id": "taboo",
+  "name": "Bible Taboo",
+  "description": "Host privately shows the clue-giver the card. No forbidden words!",
+  "sort": 14,
+  "host_clue": true,
+  "recap": false,
+  "questions": [
+   {
+    "text": "Guess the secret word! (1)",
+    "kind": "text",
+    "note": "BOAZ — Forbidden: Ruth, Husband, Field, Redeemer"
+   },
+   {
+    "text": "Guess the secret word! (2)",
+    "kind": "text",
+    "note": "NOAH — Forbidden: Ark, Flood, Animals, Rainbow"
+   },
+   {
+    "text": "Guess the secret word! (3)",
+    "kind": "text",
+    "note": "ESTHER — Forbidden: Queen, King, Beauty, Courage"
+   },
+   {
+    "text": "Guess the secret word! (4)",
+    "kind": "text",
+    "note": "SAMSON — Forbidden: Hair, Strength, Delilah, Strong"
+   },
+   {
+    "text": "Guess the secret word! (5)",
+    "kind": "text",
+    "note": "PRAYER — Forbidden: God, Amen, Talk, Kneel"
+   },
+   {
+    "text": "Guess the secret word! (6)",
+    "kind": "text",
+    "note": "WORSHIP — Forbidden: Sing, Music, Praise, Church"
+   },
+   {
+    "text": "Guess the secret word! (7)",
+    "kind": "text",
+    "note": "MANNA — Forbidden: Bread, Heaven, Food, Israelites"
+   },
+   {
+    "text": "Guess the secret word! (8)",
+    "kind": "text",
+    "note": "JONAH — Forbidden: Fish, Whale, Nineveh, Ocean"
+   }
+  ]
+ },
+ {
+  "id": "confessions",
+  "name": "Christian Girl Confessions",
+  "description": "Optional anonymous answers; skip any prompt.",
+  "sort": 15,
+  "host_clue": false,
+  "recap": false,
+  "questions": [
+   {
+    "text": "What's the funniest thing you've prayed for?",
+    "kind": "text"
+   },
+   {
+    "text": "What's your most embarrassing church moment?",
+    "kind": "text"
+   },
+   {
+    "text": "What's a Bible character you've had a crush on?",
+    "kind": "text"
+   },
+   {
+    "text": "What's something you misunderstood about the Bible growing up?",
+    "kind": "text"
+   },
+   {
+    "text": "What's the funniest excuse you've used to avoid going to church?",
+    "kind": "text"
+   },
+   {
+    "text": "What's your most unrealistic expectation of your future husband?",
+    "kind": "text"
+   },
+   {
+    "text": "What's something you thought was a sin as a child?",
+    "kind": "text"
+   },
+   {
+    "text": "What's a funny thing that happened to you while fasting?",
+    "kind": "text"
+   },
+   {
+    "text": "What's a Christian phrase you use too much?",
+    "kind": "text"
+   },
+   {
+    "text": "What's something you would tell your younger self?",
+    "kind": "text"
+   }
+  ]
+ },
+ {
+  "id": "awards",
+  "name": "Sisterhood Awards",
+  "description": "Vote for a participant; names are populated from the room.",
+  "sort": 16,
+  "host_clue": false,
+  "recap": true,
+  "questions": [
+   {
+    "text": "🙏 Who deserves the Prayer Warrior award?",
+    "kind": "award"
+   },
+   {
+    "text": "🎤 Who deserves the Worship Queen award?",
+    "kind": "award"
+   },
+   {
+    "text": "📖 Who deserves the Walking Bible award?",
+    "kind": "award"
+   },
+   {
+    "text": "💍 Who deserves the Future Proverbs 31 Woman award?",
+    "kind": "award"
+   },
+   {
+    "text": "😂 Who deserves the Holy Comedian award?",
+    "kind": "award"
+   },
+   {
+    "text": "💬 Who deserves the Unofficial Therapist award?",
+    "kind": "award"
+   },
+   {
+    "text": "🍰 Who deserves the Ministry of Food award?",
+    "kind": "award"
+   },
+   {
+    "text": "🫂 Who deserves the Encourager award?",
+    "kind": "award"
+   },
+   {
+    "text": "📝 Who deserves the Sermon Note Taker award?",
+    "kind": "award"
+   },
+   {
+    "text": "👩‍⚖️ Who deserves the Queen of Discernment award?",
+    "kind": "award"
+   },
+   {
+    "text": "❤️ Who deserves the Sisterhood MVP award?",
+    "kind": "award"
+   },
+   {
+    "text": "🎙️ Who deserves the Testimony Queen award?",
+    "kind": "award"
+   },
+   {
+    "text": "✨ Who deserves the Fashionable Disciple award?",
+    "kind": "award"
+   },
+   {
+    "text": "🤗 Who deserves the Ministry of Hugs award?",
+    "kind": "award"
+   },
+   {
+    "text": "📱 Who deserves the Sermon Reel Distributor award?",
+    "kind": "award"
+   },
+   {
+    "text": "👑 Who deserves the Queen Esther award?",
+    "kind": "award"
+   }
+  ]
+ },
+ {
+  "id": "girlsawards",
+  "name": "Girls' Night Awards",
+  "description": "Vote for each other. Names come from who joined the room.",
+  "sort": 17,
+  "host_clue": false,
+  "recap": true,
+  "questions": [
+   {
+    "text": "Who wins 👑 The Main Character?",
+    "kind": "award"
+   },
+   {
+    "text": "Who wins 💅 Miss Always on Point?",
+    "kind": "award"
+   },
+   {
+    "text": "Who wins 😂 The Group Comedian?",
+    "kind": "award"
+   },
+   {
+    "text": "Who wins 📸 The Paparazzi?",
+    "kind": "award"
+   },
+   {
+    "text": "Who wins 🗣️ The Storyteller?",
+    "kind": "award"
+   },
+   {
+    "text": "Who wins ⏰ Miss Fashionably Late?",
+    "kind": "award"
+   },
+   {
+    "text": "Who wins 💖 The Group Mom?",
+    "kind": "award"
+   },
+   {
+    "text": "Who wins 🎭 The Drama Queen?",
+    "kind": "award"
+   },
+   {
+    "text": "Who wins 😴 The Sleeping Beauty?",
+    "kind": "award"
+   },
+   {
+    "text": "Who wins 💸 The Rich Aunty?",
+    "kind": "award"
+   },
+   {
+    "text": "Who wins ✨ The Best Dressed?",
+    "kind": "award"
+   },
+   {
+    "text": "Who wins 🎤 The Karaoke Queen?",
+    "kind": "award"
+   }
+  ]
+ }
+]

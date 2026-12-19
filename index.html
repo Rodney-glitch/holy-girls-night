@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Holy Girls' Night</title>
+<meta name="description" content="A live party quiz for the girls: join with a room code, vote on your phone and see the results together.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Nunito:wght@400;600;700;800;900&display=swap">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#fff0f5,#1c0e18);--card:light-dark(#ffffff,#2a1624);--ink:light-dark(#2b1325,#fbe9f1);
+  --muted:light-dark(#7a5a6e,#c9a9bb);--line:light-dark(#f1cfdd,#472a3d);--soft:light-dark(#fde1ec,#3a1f31);
+  --pink:#d63a72;--plum:light-dark(#5b1f4a,#f3a6c6);--gold:#f5b700;--ok:#158f75;--bad:#c0392b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,h3,p{margin:0 0 12px}
+h1,.logo,.code{font-family:Shrikhand,Georgia,serif;font-weight:400}
+h1{font-size:clamp(40px,8vw,76px);line-height:1.02;color:var(--plum)}
+h2{font-size:clamp(24px,4.5vw,40px);line-height:1.12;font-weight:900}
+h3{font-size:19px;font-weight:800}
+a{color:var(--pink)}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;max-width:1180px;margin:auto;padding:16px 20px}
+.logo{font-size:24px;color:var(--pink);text-decoration:none}
+header nav{display:flex;gap:8px}
+main{max-width:1180px;margin:auto;padding:4px 20px 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(18px,3.5vw,30px);margin:16px 0;box-shadow:0 12px 40px #8a2a5a12}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.grid>.card{margin:0}
+.muted{color:var(--muted)}.small{font-size:14px}.center{text-align:center}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.spread{justify-content:space-between}
+button,input,select,textarea{font:inherit;color:inherit}
+button{border:0;background:var(--pink);color:#fff;border-radius:14px;padding:12px 20px;font-weight:800;min-height:46px;cursor:pointer}
+button:hover{filter:brightness(1.06)}button:disabled{opacity:.5;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.ghost{background:transparent;color:var(--pink);border:1.5px solid var(--line)}
+.soft{background:var(--soft);color:var(--ink)}
+.tiny{min-height:36px;padding:6px 12px;font-size:14px;border-radius:10px}
+input:not([type=checkbox]):not([type=radio]),select,textarea{width:100%;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;font-size:16px;margin:6px 0 12px}
+textarea{resize:vertical}
+label{font-weight:800;font-size:15px}
+input[type=checkbox],input[type=radio]{accent-color:var(--pink);width:20px;height:20px;flex:none}
+.pill{display:inline-flex;align-items:center;gap:6px;background:var(--soft);border-radius:99px;padding:6px 14px;font-weight:700;font-size:15px}
+.pill button{background:none;color:var(--muted);min-height:0;padding:0 2px;font-size:16px}
+.names{display:flex;flex-wrap:wrap;gap:8px}
+#toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:9;max-width:min(92vw,560px);background:#2b1325;color:#fff;padding:12px 18px;border-radius:14px;font-weight:700;display:none;box-shadow:0 10px 30px #0004}
+#toast.err{background:#a3173f}
+/* home */
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;align-items:center;padding:18px 0 8px}
+.hero svg{width:100%;height:auto;max-height:360px}
+.join input{font-size:22px;font-weight:800;text-align:center;letter-spacing:.08em}
+.join input#nick{letter-spacing:0;font-size:19px}
+.join button{width:100%;font-size:19px;min-height:56px}
+.lineup{display:flex;flex-wrap:wrap;gap:8px}
+/* lobby */
+.code{font-size:clamp(54px,11vw,110px);line-height:1;color:var(--pink);letter-spacing:.06em}
+.lobby{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center}
+#qr{background:#fff;padding:10px;border-radius:16px;width:max-content}
+#qr img,#qr canvas{display:block;width:180px;height:180px}
+.games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.game{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1.5px solid var(--line);border-radius:16px;cursor:pointer;font-weight:600}
+.game:has(input:checked){border-color:var(--pink);background:var(--soft)}
+.game b{display:block;font-weight:800}.game small{color:var(--muted);display:block;font-size:14px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}
+.opts label{display:block}
+/* question */
+.qhead{display:flex;justify-content:space-between;gap:12px;align-items:center}
+.timer{font-size:34px;font-weight:900;font-variant-numeric:tabular-nums;width:76px;height:76px;border-radius:50%;display:grid;place-items:center;background:var(--plum);color:var(--bg);flex:none}
+.bar{height:10px;background:var(--soft);border-radius:99px;overflow:hidden;margin:12px 0}
+.bar>span{display:block;height:100%;background:var(--pink);border-radius:99px;transition:width .25s linear}
+.qtext{font-size:clamp(24px,4.6vw,50px);font-weight:900;line-height:1.15;text-align:center;padding:clamp(16px,4vw,40px) 0;text-wrap:balance}
+.answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ans{display:flex;align-items:center;gap:14px;text-align:left;min-height:88px;border-radius:18px;font-size:clamp(17px,2.4vw,24px);padding:14px 18px;width:100%;color:#fff;overflow-wrap:anywhere;position:relative}
+.ans .sh{font-size:26px;flex:none;width:30px;text-align:center}
+.ans .ct{margin-left:auto;font-size:20px;font-weight:900}
+.c0{background:#d63a72}.c1{background:#158f75}.c2{background:#e5a100;color:#2b1325}.c3{background:#6a4cc2}.c4{background:#1f6fd1}.c5{background:#c2571a}
+.ans.mine{outline:4px solid var(--ink);outline-offset:3px}
+.ans.dim{opacity:.35}.ans.win{outline:4px solid var(--gold);outline-offset:3px}
+.ans:disabled{opacity:1;cursor:default}.ans.dim:disabled{opacity:.35}
+.fill{position:absolute;left:0;bottom:0;height:6px;background:#fff8;border-radius:0 0 0 18px}
+.note{background:light-dark(#fff4cc,#3d3110);border-radius:14px;padding:14px 16px;margin:14px 0;font-weight:700}
+.status{background:var(--soft);border-radius:14px;padding:14px 16px;margin:14px 0;text-align:center;font-weight:700}
+.big{font-size:clamp(26px,5vw,44px);font-weight:900;line-height:1.1}
+.ok{color:var(--ok)}.bad{color:var(--bad)}
+.resp{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.resp div{background:var(--soft);border-radius:14px;padding:12px 14px;font-weight:700;overflow-wrap:anywhere}
+.hostbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.score{display:flex;justify-content:space-between;padding:10px 4px;border-bottom:1px solid var(--line);font-weight:700}
+.score b{font-variant-numeric:tabular-nums}
+.podium{display:flex;justify-content:center;align-items:flex-end;gap:12px;margin:22px 0 6px}
+.podium div{width:min(30%,170px);text-align:center;font-weight:900}
+.podium span{display:grid;place-items:center;border-radius:16px 16px 0 0;color:#fff;font-size:30px;margin-top:8px}
+.p1 span{height:150px;background:var(--gold);color:#2b1325}.p2 span{height:110px;background:var(--pink)}.p3 span{height:80px;background:#6a4cc2}
+.clue{background:light-dark(#fff4cc,#3d3110);border:2px dashed var(--gold);border-radius:14px;padding:16px;font-size:22px;font-weight:900;margin:10px 0}
+/* editor */
+.glist .gi{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.glist .gi div{flex:1}
+.q{border:1.5px solid var(--line);border-radius:18px;padding:16px;margin:12px 0;background:var(--bg)}
+.q .qtop{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.oprow{display:flex;gap:8px;align-items:center}
+.oprow input:not([type=radio]){margin:4px 0!important}
+.kinds{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+details summary{cursor:pointer;font-weight:800}
+dialog{border:0;border-radius:20px;padding:24px;max-width:min(92vw,460px);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:#0006}
+footer{text-align:center;color:var(--muted);font-size:14px;padding:10px 0 30px}
+@media(max-width:760px){.hero,.grid,.lobby,.games{grid-template-columns:minmax(0,1fr)}.hero svg{max-height:200px;order:-1}.answers{grid-template-columns:minmax(0,1fr)}.ans{min-height:64px}#qr{margin:auto}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header><a class="logo" href="./" id="homelink">Holy Girls' Night</a><nav id="nav"></nav></header>
+<div id="toast" role="status"></div>
+<main id="app"><p class="muted">Loading…</p></main>
+<footer>Faith · friendship · pajamas · keep it kind</footer>
+<dialog id="dlg"></dialog>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+{
+const API = 'https://vnafkpzdvjtfvzlqqjjv.supabase.co/rest/v1/rpc/';
+const KEY = 'sb_publishable_8NtWj45gUTyhOxQP3wLoHQ_Ym9rtUPc';
+const SKEY = 'hgn-session-v2', PKEY = 'hgn-host-prefs-v1';
+const SHAPES = ['♥', '★', '●', '◆', '▲', '■'];
+const KINDS = {poll: 'Poll: no right answer', quiz: 'Trivia: one right answer', text: 'Open answer: typed', award: 'Award: vote for a guest'};
+const $ = id => document.getElementById(id);
+const esc = x => String(x ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d } catch { return d } };
+const save = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)) } catch {} };
+
+async function api(fn, args = {}) {
+  let r;
+  try {
+    r = await fetch(API + fn, {method: 'POST', headers: {apikey: KEY, 'Content-Type': 'application/json'}, body: JSON.stringify(args)});
+  } catch { throw Error('Connection problem. Check your internet and try again.') }
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw Error(j.message || 'Something went wrong. Try again.');
+  if (j && j.error) throw Error(j.error);
+  return j;
+}
+let toastT;
+function toast(m, err = true) {
+  const t = $('toast'); t.textContent = m; t.className = err ? 'err' : ''; t.style.display = m ? 'block' : 'none';
+  clearTimeout(toastT); if (m) toastT = setTimeout(() => t.style.display = 'none', 4500);
+}
+
+/* ---------- shared state ---------- */
+let games = [], session = load(SKEY, null), s = null, sig = '', draft = '', showClue = false, busy = false;
+let prefs = Object.assign({games: ['flags'], seconds: 20, per_game: 0, shuffle: false, auto: true}, load(PKEY, {}));
+let endAt = 0, autoAsked = -1, pollT = null;
+const params = new URLSearchParams(location.search);
+const preJoin = (params.get('join') || '').replace(/\D/g, '').slice(0, 6);
+
+function nav() {
+  const view = location.hash === '#edit' ? 'edit' : 'play';
+  $('nav').innerHTML = view === 'edit'
+    ? `<a class="pill" href="#">Back to game</a>`
+    : session ? `<button class="ghost tiny" id="leave">${session.host ? 'Close host screen' : 'Leave'}</button>` : `<a class="pill" href="#edit">Edit questions</a>`;
+  const l = $('leave'); if (l) l.onclick = leave;
+}
+function leave() {
+  if (!confirm(session?.host ? 'Close the host screen? The room stays open; you can reopen it from Edit questions → Rooms.' : 'Leave this game?')) return;
+  session = null; s = null; sig = ''; save(SKEY, null); history.replaceState(null, '', location.pathname); route();
+}
+function setSession(x) { session = x; save(SKEY, x); s = null; sig = ''; draft = ''; showClue = false; autoAsked = -1 }
+
+/* ---------- home ---------- */
+const art = `<svg viewBox="0 0 420 320" role="img" aria-label="A crescent moon, stars and two pillows">
+<circle cx="300" cy="96" r="64" fill="#f5b700"/><circle cx="328" cy="78" r="58" fill="var(--bg)"/>
+<g fill="#d63a72"><path d="M84 52l6 14 15 2-11 10 3 15-13-8-13 8 3-15-11-10 15-2z"/><path d="M196 30l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z"/><circle cx="380" cy="190" r="5"/><circle cx="150" cy="110" r="4"/><circle cx="40" cy="150" r="3"/></g>
+<rect x="40" y="196" width="190" height="92" rx="40" fill="#d63a72"/><rect x="58" y="212" width="154" height="60" rx="28" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="7 8" opacity=".7"/>
+<rect x="190" y="214" width="190" height="84" rx="38" fill="#6a4cc2"/><path d="M285 234c-14-16-38-2-24 16l24 22 24-22c14-18-10-32-24-16z" fill="#fff" opacity=".9"/>
+<text x="135" y="252" text-anchor="middle" font-family="Shrikhand,serif" font-size="22" fill="#fff">PJs</text></svg>`;
+
+function renderHome() {
+  $('app').innerHTML = `<section class="hero"><div><h1>Holy girls.<br>Good vibes.</h1>
+  <p class="muted" style="font-size:19px">Grab your phone, enter the room code and vote along. Polls, Bible trivia, red flags and a little friendly chaos.</p>
+  <form class="card join" id="joinf"><h2>Join the game</h2>
+  <label for="room">Room code</label><input id="room" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="123456" required value="${esc(preJoin)}">
+  <label for="nick">Your nickname</label><input id="nick" maxlength="24" autocomplete="nickname" placeholder="e.g. Queen Esther" required>
+  <button id="joinb">Join →</button></form></div>${art}</section>
+  <div class="grid"><section class="card"><h3>Hosting tonight?</h3><p class="muted">Open this on the laptop or TV everyone can see. You'll need your admin PIN.</p>
+  <button class="soft" id="hostb">Start a party room</button></section>
+  <section class="card"><h3>Tonight's lineup</h3><div class="lineup">${games.map(g => `<span class="pill">${esc(g.name)}</span>`).join('') || '<span class="muted">No games yet.</span>'}</div></section></div>`;
+  $('joinf').onsubmit = async e => {
+    e.preventDefault(); if (busy) return; busy = true; $('joinb').disabled = true;
+    try { const j = await api('hgn_join', {p_code: $('room').value.trim(), p_name: $('nick').value}); setSession({...j, host: false}); route() }
+    catch (er) { toast(er.message) } finally { busy = false; const b = $('joinb'); if (b) b.disabled = false }
+  };
+  $('hostb').onclick = () => askPin('Start a party room', 'Enter your admin PIN to create a room.', async pin => {
+    const j = await api('hgn_create_room', {p_pin: pin}); setSession({...j, host: true}); route();
+  });
+  if (preJoin) $('nick').focus();
+}
+
+function askPin(title, text, fn) {
+  const d = $('dlg');
+  d.innerHTML = `<form method="dialog" id="pinf"><h3>${esc(title)}</h3><p class="muted">${esc(text)}</p>
+  <label for="pin">Admin PIN</label><input id="pin" type="password" autocomplete="current-password" required>
+  <div class="row spread"><button type="button" class="ghost" id="pinx">Cancel</button><button id="pinok">Continue</button></div>
+  <p class="small muted">No PIN yet? Set one up in <a href="#edit" id="pinedit">Edit questions</a>.</p></form>`;
+  $('pinx').onclick = () => d.close();
+  $('pinedit').onclick = () => d.close();
+  $('pinf').onsubmit = async e => {
+    e.preventDefault(); $('pinok').disabled = true;
+    try { await fn($('pin').value); d.close() } catch (er) { toast(er.message) } finally { const b = $('pinok'); if (b) b.disabled = false }
+  };
+  d.showModal(); $('pin').focus();
+}
+
+/* ---------- game loop ---------- */
+async function poll() {
+  clearTimeout(pollT);
+  if (!session || location.hash === '#edit') return;
+  const mine = session;
+  try {
+    const v = await api('hgn_state', {p_code: mine.code, p_token: mine.token});
+    if (session === mine) apply(v);
+  } catch (er) {
+    if (session === mine) {
+      toast(er.message);
+      if (/expired|not found/i.test(er.message)) { session = null; save(SKEY, null); s = null; route(); return }
+    }
+  }
+  pollT = setTimeout(poll, document.hidden ? 3000 : 1000);
+}
+function apply(v) {
+  if (s && s.index !== v.index) { draft = ''; showClue = false }
+  endAt = performance.now() + (v.remaining_ms || 0);
+  const host = v.host;
+  const k = [v.phase, v.index, v.players.join('|'), JSON.stringify(v.selected), host ? v.answered : '', v.private_clue || '', JSON.stringify(v.counts || '')].join('~');
+  s = v;
+  if (k !== sig) { sig = k; renderGame() }
+  if (host && prefs.auto && v.phase === 'closed' && autoAsked !== v.index) { autoAsked = v.index; act('reveal') }
+}
+async function act(action, data = {}) {
+  if (busy || !session) return; busy = true;
+  try { apply(await api('hgn_host', {p_code: session.code, p_token: session.token, p_action: action, p_data: data})) }
+  catch (er) { toast(er.message) } finally { busy = false }
+}
+async function vote(v) {
+  if (busy) return; busy = true;
+  try { apply(await api('hgn_vote', {p_code: session.code, p_token: session.token, p_index: s.index, p_vote: v})); draft = '' }
+  catch (er) { toast(er.message) } finally { busy = false }
+}
+function tick() {
+  requestAnimationFrame(tick);
+  if (!s || s.phase !== 'question') return;
+  const left = Math.max(0, endAt - performance.now()), t = $('timer'), b = $('tbar');
+  if (t) t.textContent = Math.ceil(left / 1000);
+  if (b) b.style.width = (left / (s.seconds * 10)) + '%';
+}
+requestAnimationFrame(tick);
+
+function joinLink() { return location.origin + location.pathname + '?join=' + s.code }
+
+function renderGame() {
+  if (!s) { $('app').innerHTML = '<p class="muted">Connecting…</p>'; return }
+  const host = s.host, q = s.question;
+  let o = `<div class="row spread"><div class="row"><span class="pill">Room ${esc(s.code)}</span><span class="muted small">${s.count} player${s.count === 1 ? '' : 's'}${s.me ? ' · you are <b>' + esc(s.me) + '</b>' : ''}</span></div>${!host && s.score ? `<span class="pill">⭐ ${s.score}</span>` : ''}</div>`;
+
+  if (s.phase === 'lobby') o += host ? hostLobby() : `<section class="card center"><h2>You're in, ${esc(s.me)}!</h2><p class="muted">Get comfy. The game starts when your host is ready. Keep this page open.</p></section>${playersCard(false)}`;
+  else if (s.phase === 'finished') o += finished();
+  else if (q) o += question();
+  $('app').innerHTML = o;
+  wireGame();
+}
+
+function playersCard(canKick) {
+  return `<section class="card"><h3>In the room · ${s.count}</h3><div class="names">${s.players.map(p => `<span class="pill">${esc(p)}${canKick ? `<button data-kick="${esc(p)}" aria-label="Remove ${esc(p)}">×</button>` : ''}</span>`).join('') || '<span class="muted">Waiting for the girls to join…</span>'}</div></section>`;
+}
+
+function hostLobby() {
+  const sel = new Set(prefs.games.filter(id => games.some(g => g.id === id)));
+  return `<section class="card"><div class="lobby"><div><p class="muted" style="margin:0">Join at <b>${esc(location.host + location.pathname)}</b> with code</p>
+  <div class="code">${esc(s.code)}</div><p class="small muted" style="overflow-wrap:anywhere">${esc(joinLink())}</p>
+  <div class="row"><button id="copy">Copy join link</button><span class="small muted">Want to play too? Join on your phone.</span></div></div><div id="qr" aria-label="QR code to join"></div></div></section>
+  ${playersCard(true)}
+  <section class="card"><div class="row spread"><h3 style="margin:0">Choose tonight's games</h3><div class="row"><button class="soft tiny" id="all">All</button><button class="ghost tiny" id="none">Clear</button></div></div>
+  <div class="games">${games.map(g => `<label class="game"><input type="checkbox" data-game="${esc(g.id)}" ${sel.has(g.id) ? 'checked' : ''}><span><b>${esc(g.name)}</b><small>${g.count} questions · ${esc(g.description)}</small></span></label>`).join('')}</div>
+  <div class="opts"><label>Seconds per question<select id="secs">${[10, 15, 20, 30, 45, 60, 90, 120].map(n => `<option ${n === prefs.seconds ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
+  <label>Questions per game<select id="per">${[0, 3, 5, 8, 10, 12, 15, 20].map(n => `<option value="${n}" ${n === prefs.per_game ? 'selected' : ''}>${n || 'All'}</option>`).join('')}</select></label></div>
+  <div class="row"><label class="row"><input type="checkbox" id="shuf" ${prefs.shuffle ? 'checked' : ''}> Shuffle questions</label>
+  <label class="row"><input type="checkbox" id="auto" ${prefs.auto ? 'checked' : ''}> Show results automatically when time is up</label></div>
+  <div class="row spread" style="margin-top:16px"><span class="muted small" id="selcount"></span><button id="start" style="font-size:19px">Start game →</button></div></section>`;
+}
+
+function question() {
+  const q = s.question, host = s.host, res = s.phase === 'results', closed = s.phase === 'closed', mine = s.selected, answered = mine !== null && mine !== undefined;
+  const kindLabel = {quiz: 'Trivia', poll: 'Poll', text: 'Open answer', award: 'Award vote'}[q.kind];
+  let o = `<section class="card"><div class="qhead"><div><b style="color:var(--pink)">${esc(q.game)}</b><div class="small muted">Question ${s.index} of ${s.total} · ${kindLabel}</div></div>
+  <div class="timer" id="timer">${res ? '✓' : closed ? '0' : Math.ceil(s.remaining_ms / 1000)}</div></div>
+  <div class="bar"><span id="tbar" style="width:${res || closed ? (res ? 100 : 0) : s.remaining_ms / (s.seconds * 10)}%"></span></div>
+  <div class="qtext">${esc(q.text)}</div>`;
+
+  if (host && s.private_clue) o += `<button class="soft" id="clueb">${showClue ? 'Hide' : 'Show'} the secret card (actor / clue-giver only)</button>${showClue ? `<div class="clue">${esc(s.private_clue)}</div>` : ''}`;
+
+  if (q.kind === 'text') {
+    if (res) o += `<h3>Answers (anonymous)</h3><div class="resp">${(s.responses || []).map(x => `<div>${esc(x)}</div>`).join('') || '<p class="muted">No answers this time.</p>'}</div>`;
+    else if (!host && !answered && !closed) o += `<label for="resp">Your answer</label><textarea id="resp" rows="3" maxlength="220" placeholder="Type here…">${esc(draft)}</textarea><button id="send" style="width:100%">Send answer</button><p class="small muted center">Answers are shown without names.</p>`;
+    else if (host && !res) o += `<p class="center muted">Answers are coming in on phones…</p>`;
+  } else {
+    const counts = s.counts || [], total = counts.reduce((a, b) => a + b, 0), max = Math.max(0, ...counts);
+    o += `<div class="answers">${q.options.map((opt, i) => {
+      const n = counts[i] || 0, pct = total ? Math.round(n / total * 100) : 0;
+      let cls = 'c' + (i % 6);
+      if (mine === i) cls += ' mine';
+      if (res) { if (q.kind === 'quiz') cls += s.correct === i ? ' win' : ' dim'; else if (n === max && max > 0) cls += ' win' }
+      else if (answered && mine !== i) cls += ' dim';
+      return `<button class="ans ${cls}" data-vote="${i}" ${host || answered || res || closed ? 'disabled' : ''}><span class="sh">${SHAPES[i % 6]}</span><span>${esc(opt)}</span>${res ? `<span class="ct">${n}</span><span class="fill" style="width:${pct}%"></span>` : ''}${res && q.kind === 'quiz' && s.correct === i ? '<span class="ct">✓</span>' : ''}</button>`;
+    }).join('')}</div>`;
+  }
+
+  if (res && s.note) o += `<div class="note">${esc(s.note)}</div>`;
+
+  if (!host) {
+    if (res && q.kind === 'quiz') {
+      const right = s.selected === s.correct;
+      o += `<div class="status"><div class="big ${right ? 'ok' : 'bad'}">${right ? 'Correct! +' + s.last_points : answered ? 'Not this time' : 'Too slow!'}</div>${s.streak > 1 ? `<div>🔥 ${s.streak} in a row</div>` : ''}<div>You're #${s.rank} with ${s.score} points</div></div>`;
+    } else if (res) o += `<div class="status">Waiting for the next question…</div>`;
+    else if (answered) o += `<div class="status">Locked in! Waiting for everyone else…</div>`;
+    else if (closed) o += `<div class="status">Time's up!</div>`;
+  } else {
+    o += `<div class="hostbar"><b>${s.answered} / ${s.count} answered</b><div class="row"><button class="ghost" id="end">End game</button>
+    ${res ? `<button id="next">${s.index >= s.total ? 'Finish' : 'Next question'} →</button>` : `<button class="soft" id="skip">Skip</button><button id="reveal">Show results →</button>`}</div></div>`;
+  }
+  o += '</section>';
+  if (res && q.kind === 'quiz') o += board(5);
+  return o;
+}
+
+function board(n) {
+  const lb = (s.leaderboard || []).filter(p => p.score > 0);
+  if (!lb.length) return '';
+  return `<section class="card"><h3>Leaderboard</h3>${lb.slice(0, n).map((p, i) => `<div class="score"><span>${i + 1}. ${esc(p.name)}${p.streak > 1 ? ' 🔥' + p.streak : ''}</span><b>${p.score}</b></div>`).join('')}</section>`;
+}
+
+function finished() {
+  const lb = (s.leaderboard || []).filter(p => p.score > 0), top = lb.slice(0, 3);
+  const picks = (s.winners || []).filter(w => w.recap);
+  let o = `<section class="card center"><h1>That's a wrap!</h1><p class="muted">Thanks for playing, girls. Good night and God bless.</p>`;
+  if (top.length) o += `<div class="podium">${[1, 0, 2].filter(i => top[i]).map(i => `<div class="p${i + 1}">${esc(top[i].name)}<div class="small muted">${top[i].score} pts</div><span>${i + 1}</span></div>`).join('')}</div>`;
+  if (s.host) o += `<div class="row" style="justify-content:center;margin-top:16px"><button id="again">Play again with the same girls</button><button class="ghost" id="newroom">New room</button></div>`;
+  o += '</section>';
+  if (lb.length) o += board(50);
+  if (picks.length) o += `<section class="card"><h3>The group has spoken</h3>${picks.map(w => `<div class="score"><span>${esc(w.question)}</span><b>${esc(w.choices.join(' / '))}</b></div>`).join('')}</section>`;
+  return o;
+}
+
+function wireGame() {
+  document.querySelectorAll('[data-vote]').forEach(b => b.onclick = () => vote(+b.dataset.vote));
+  document.querySelectorAll('[data-kick]').forEach(b => b.onclick = () => { if (confirm('Remove ' + b.dataset.kick + ' from the room?')) act('kick', {name: b.dataset.kick}) });
+  const on = (id, f) => { const e = $(id); if (e) e.onclick = f };
+  on('reveal', () => act('reveal'));
+  on('next', () => act('next'));
+  on('skip', () => act('next'));
+  on('end', () => { if (confirm('End the game for everyone and show the final results?')) act('end') });
+  on('again', () => act('again'));
+  on('newroom', () => { session = null; save(SKEY, null); s = null; route(); $('hostb')?.click() });
+  on('clueb', () => { showClue = !showClue; renderGame() });
+  on('send', () => { const v = ($('resp')?.value || '').trim(); if (!v) return toast('Type an answer first.'); vote(v) });
+  const r = $('resp'); if (r) r.oninput = () => draft = r.value;
+  on('copy', async () => { try { await navigator.clipboard.writeText(joinLink()); $('copy').textContent = 'Copied!' } catch { prompt('Copy this link:', joinLink()) } });
+  if ($('qr') && window.QRCode) new QRCode($('qr'), {text: joinLink(), width: 360, height: 360, correctLevel: QRCode.CorrectLevel.M});
+  if ($('start')) {
+    const upd = () => { const n = document.querySelectorAll('[data-game]:checked').length; $('selcount').textContent = n ? n + ' game' + (n > 1 ? 's' : '') + ' selected' : 'Pick at least one game'; $('start').disabled = !n };
+    const store = () => {
+      prefs.games = [...document.querySelectorAll('[data-game]:checked')].map(x => x.dataset.game);
+      prefs.seconds = +$('secs').value; prefs.per_game = +$('per').value; prefs.shuffle = $('shuf').checked; prefs.auto = $('auto').checked;
+      save(PKEY, prefs); upd();
+    };
+    document.querySelectorAll('[data-game],#secs,#per,#shuf,#auto').forEach(e => e.onchange = store);
+    on('all', () => { document.querySelectorAll('[data-game]').forEach(x => x.checked = true); store() });
+    on('none', () => { document.querySelectorAll('[data-game]').forEach(x => x.checked = false); store() });
+    on('start', () => { store(); act('start', {games: prefs.games, seconds: prefs.seconds, per_game: prefs.per_game, shuffle: prefs.shuffle}) });
+    upd();
+  }
+}
+
+/* ---------- editor ---------- */
+let adm = {pin: sessionStorage.getItem('hgn-pin') || '', games: [], cur: null, dirty: false, view: 'list'};
+
+async function renderEdit() {
+  const a = $('app');
+  if (!adm.pin) {
+    let st; try { st = await api('hgn_admin_status') } catch (er) { a.innerHTML = `<p class="bad">${esc(er.message)}</p>`; return }
+    a.innerHTML = st.pin_set
+      ? `<section class="card" style="max-width:520px;margin:30px auto"><h2>Edit questions</h2><p class="muted">Enter your admin PIN.</p><form id="lf"><label for="lp">Admin PIN</label><input id="lp" type="password" autocomplete="current-password" required><button>Log in</button></form></section>`
+      : `<section class="card" style="max-width:520px;margin:30px auto"><h2>Set your admin PIN</h2><p class="muted">First time here. Choose a PIN (6+ characters). You'll use it to create rooms and edit questions. Don't share it with guests.</p><form id="lf"><label for="lp">New PIN</label><input id="lp" type="password" autocomplete="new-password" minlength="6" required><label for="lp2">Type it again</label><input id="lp2" type="password" autocomplete="new-password" required><button>Save PIN</button></form></section>`;
+    $('lf').onsubmit = async e => {
+      e.preventDefault(); const pin = $('lp').value;
+      try {
+        if (!st.pin_set) { if (pin !== $('lp2').value) throw Error("The PINs don't match."); await api('hgn_admin_setup', {p_pin: pin}); toast('PIN saved.', false) }
+        await api('hgn_admin_login', {p_pin: pin}); adm.pin = pin; sessionStorage.setItem('hgn-pin', pin); renderEdit();
+      } catch (er) { toast(er.message) }
+    };
+    $('lp').focus(); return;
+  }
+  if (adm.view === 'game' && adm.cur) return renderGameEditor();
+  try { adm.games = await api('hgn_admin_games', {p_pin: adm.pin}) }
+  catch (er) { toast(er.message); if (/PIN/.test(er.message)) { adm.pin = ''; sessionStorage.removeItem('hgn-pin'); renderEdit() } return }
+  a.innerHTML = `<div class="row spread"><h2 style="margin:0">Your games</h2><div class="row"><button id="newg">+ New game</button><button class="ghost" id="logout">Lock</button></div></div>
+  <section class="card glist">${adm.games.map((g, i) => `<div class="gi"><div><b>${esc(g.name)}</b><div class="small muted">${g.questions.length} questions · ${esc(g.description)}</div></div>
+  <button class="ghost tiny" data-up="${i}" ${i ? '' : 'disabled'} aria-label="Move up">↑</button><button class="ghost tiny" data-down="${i}" ${i < adm.games.length - 1 ? '' : 'disabled'} aria-label="Move down">↓</button>
+  <button class="tiny" data-edit="${i}">Edit</button></div>`).join('') || '<p class="muted">No games yet. Add one, or restore the defaults below.</p>'}</section>
+  <div class="grid"><section class="card"><h3>Rooms</h3><p class="small muted">Reopen a host screen (for example on another laptop or the TV).</p><div id="rooms"><button class="soft tiny" id="loadrooms">Show recent rooms</button></div></section>
+  <section class="card"><h3>Backup & restore</h3><div class="row"><button class="soft tiny" id="exp">Download backup</button><label class="soft tiny" style="background:var(--soft);border-radius:10px;padding:8px 12px;cursor:pointer">Import backup<input type="file" id="imp" accept=".json,application/json" hidden></label><button class="ghost tiny" id="defs">Restore party defaults</button></div>
+  <p class="small muted">Restoring adds back the original games. It overwrites games with the same name you've edited.</p></section></div>
+  <section class="card"><h3>Change PIN</h3><form id="cp" class="row"><input id="np" type="password" autocomplete="new-password" minlength="6" placeholder="New PIN (6+ characters)" style="flex:1;margin:0" required><button>Change</button></form></section>`;
+  const on = (id, f) => { const e = $(id); if (e) e.onclick = f };
+  on('newg', () => openGame({id: '', name: '', description: '', host_clue: false, recap: false, questions: [{text: '', kind: 'poll', options: ['', '']}]}));
+  on('logout', () => { adm.pin = ''; sessionStorage.removeItem('hgn-pin'); renderEdit() });
+  document.querySelectorAll('[data-edit]').forEach(b => b.onclick = () => openGame(adm.games[+b.dataset.edit]));
+  document.querySelectorAll('[data-up],[data-down]').forEach(b => b.onclick = async () => {
+    const i = +(b.dataset.up ?? b.dataset.down), j = b.dataset.up != null ? i - 1 : i + 1, ids = adm.games.map(g => g.id);
+    [ids[i], ids[j]] = [ids[j], ids[i]];
+    try { await api('hgn_admin_reorder', {p_pin: adm.pin, p_ids: ids}); renderEdit() } catch (er) { toast(er.message) }
+  });
+  on('loadrooms', async () => {
+    try {
+      const rs = await api('hgn_admin_rooms', {p_pin: adm.pin});
+      $('rooms').innerHTML = rs.map(r => `<div class="score"><span>Room ${esc(r.code)} · ${esc(r.phase)} · ${r.players} players<br><span class="small muted">${esc(new Date(r.created).toLocaleString())}</span></span><button class="tiny" data-room="${esc(r.code)}">Open host screen</button></div>`).join('') || '<p class="muted small">No rooms in the last 3 days.</p>';
+      document.querySelectorAll('[data-room]').forEach(b => b.onclick = async () => {
+        try { const j = await api('hgn_admin_host_token', {p_pin: adm.pin, p_code: b.dataset.room}); setSession({...j, host: true}); location.hash = '' } catch (er) { toast(er.message) }
+      });
+    } catch (er) { toast(er.message) }
+  });
+  on('exp', () => {
+    const blob = new Blob([JSON.stringify(adm.games, null, 1)], {type: 'application/json'}), u = URL.createObjectURL(blob), l = document.createElement('a');
+    l.href = u; l.download = 'holy-girls-night-games-' + new Date().toLocaleDateString('en-CA') + '.json'; l.click(); setTimeout(() => URL.revokeObjectURL(u), 1000);
+  });
+  $('imp').onchange = async e => { const f = e.target.files[0]; if (!f) return; try { await importGames(JSON.parse(await f.text())) } catch (er) { toast(er.message || 'That file is not a valid backup.') } };
+  on('defs', async () => { if (!confirm('Restore the original party games? Games you edited that came from the defaults will be reset.')) return; try { await importGames(await (await fetch('supabase/default-games.json', {cache: 'no-store'})).json()) } catch (er) { toast(er.message) } });
+  $('cp').onsubmit = async e => { e.preventDefault(); const np = $('np').value; try { await api('hgn_admin_change_pin', {p_pin: adm.pin, p_new: np}); adm.pin = np; sessionStorage.setItem('hgn-pin', np); $('np').value = ''; toast('PIN changed.', false) } catch (er) { toast(er.message) } };
+}
+async function importGames(list) {
+  if (!Array.isArray(list)) throw Error('That file is not a valid backup.');
+  let n = 0; for (const g of list) { await api('hgn_admin_save_game', {p_pin: adm.pin, p_game: g}); n++ }
+  toast(n + ' games restored.', false); renderEdit();
+}
+
+function openGame(g) { adm.cur = JSON.parse(JSON.stringify(g)); adm.cur.questions.forEach(q => { if (!q.options) q.options = [] }); adm.dirty = false; adm.view = 'game'; renderGameEditor(); scrollTo(0, 0) }
+
+function qEditor(q, i, g) {
+  const opts = q.kind === 'poll' || q.kind === 'quiz';
+  return `<div class="q" data-qi="${i}"><div class="qtop"><b>Question ${i + 1}</b><div class="row">
+  <button class="ghost tiny" data-act="up" ${i ? '' : 'disabled'} aria-label="Move up">↑</button><button class="ghost tiny" data-act="down" ${i < g.questions.length - 1 ? '' : 'disabled'} aria-label="Move down">↓</button>
+  <button class="ghost tiny" data-act="dup">Duplicate</button><button class="ghost tiny" data-act="del" style="color:var(--bad)">Delete</button></div></div>
+  <textarea data-f="text" rows="2" maxlength="300" placeholder="Question or scenario">${esc(q.text)}</textarea>
+  <label>Type<select data-f="kind">${Object.entries(KINDS).map(([k, v]) => `<option value="${k}" ${q.kind === k ? 'selected' : ''}>${v}</option>`).join('')}</select></label>
+  ${opts ? `<div><label>Answers${q.kind === 'quiz' ? ' (tick the right one)' : ''}</label>${q.options.map((o, j) => `<div class="oprow">${q.kind === 'quiz' ? `<input type="radio" name="cor${i}" data-cor="${j}" ${q.correct === j ? 'checked' : ''} aria-label="Correct answer">` : `<span class="sh" style="width:20px;text-align:center">${SHAPES[j]}</span>`}<input data-o="${j}" maxlength="120" value="${esc(o)}" placeholder="Answer ${j + 1}"><button class="ghost tiny" data-act="rmopt" data-j="${j}" ${q.options.length > 2 ? '' : 'disabled'} aria-label="Remove answer">×</button></div>`).join('')}
+  ${q.options.length < 6 ? '<button class="soft tiny" data-act="addopt" style="margin-top:6px">+ Answer</button>' : ''}</div>` : q.kind === 'award' ? '<p class="small muted">Guests vote for one of the players in the room.</p>' : '<p class="small muted">Guests type an answer; everyone sees them anonymously after the reveal.</p>'}
+  <label style="display:block;margin-top:10px">${g.host_clue ? 'Secret card (only the host sees it until results)' : 'Note shown with the results (optional, e.g. a Bible reference)'}<input data-f="note" maxlength="300" value="${esc(q.note || '')}"></label></div>`;
+}
+
+function renderGameEditor() {
+  const g = adm.cur;
+  $('app').innerHTML = `<div class="row spread"><button class="ghost" id="back">← All games</button><div class="row">${g.id ? '<button class="ghost" id="delg" style="color:var(--bad)">Delete game</button>' : ''}<button id="saveg">Save game</button></div></div>
+  <section class="card"><label for="gn">Game name</label><input id="gn" maxlength="80" value="${esc(g.name)}" placeholder="e.g. Delulu or Discernment?">
+  <label for="gd">Short description</label><input id="gd" maxlength="200" value="${esc(g.description)}" placeholder="Shown when the host picks games">
+  <label class="row"><input type="checkbox" id="gc" ${g.host_clue ? 'checked' : ''}> Secret card game (charades, taboo): the note is shown privately to the host</label>
+  <label class="row" style="margin-top:8px"><input type="checkbox" id="gr" ${g.recap ? 'checked' : ''}> Show the group's winning picks on the final screen</label></section>
+  <div id="qs">${g.questions.map((q, i) => qEditor(q, i, g)).join('')}</div>
+  <section class="card"><div class="row"><button id="addq">+ Add question</button><span class="small muted">New questions copy the type and answers of the last one.</span></div>
+  <details style="margin-top:14px"><summary>Add several at once</summary><p class="small muted">One question per line. Each gets the same type and answers as the last question.</p><textarea id="bulk" rows="5" placeholder="He double texts.&#10;She brings snacks to every Bible study."></textarea><button class="soft" id="addbulk">Add these</button></details></section>
+  <div class="row" style="justify-content:flex-end"><button id="saveg2">Save game</button></div>`;
+  const on = (id, f) => { const e = $(id); if (e) e.onclick = f };
+  on('back', () => { if (adm.dirty && !confirm('Leave without saving your changes?')) return; adm.view = 'list'; adm.cur = null; renderEdit() });
+  on('saveg', saveGame); on('saveg2', saveGame);
+  on('delg', async () => { if (!confirm('Delete "' + g.name + '" and all its questions? This cannot be undone (unless you have a backup).')) return; try { await api('hgn_admin_delete_game', {p_pin: adm.pin, p_id: g.id}); toast('Game deleted.', false); adm.view = 'list'; adm.cur = null; renderEdit() } catch (er) { toast(er.message) } });
+  const tmpl = () => { const l = g.questions[g.questions.length - 1]; return l ? {text: '', kind: l.kind, options: [...(l.options || [])], ...(l.kind === 'quiz' ? {correct: l.correct} : {})} : {text: '', kind: 'poll', options: ['', '']} };
+  on('addq', () => { g.questions.push(tmpl()); adm.dirty = true; renderGameEditor(); document.querySelector('.q:last-of-type textarea')?.focus() });
+  on('addbulk', () => { const lines = $('bulk').value.split('\n').map(x => x.trim()).filter(Boolean); if (!lines.length) return; lines.forEach(t => g.questions.push({...tmpl(), text: t})); adm.dirty = true; renderGameEditor(); toast(lines.length + ' questions added. Remember to save.', false) });
+  $('gn').oninput = e => { g.name = e.target.value; adm.dirty = true };
+  $('gd').oninput = e => { g.description = e.target.value; adm.dirty = true };
+  $('gc').onchange = e => { g.host_clue = e.target.checked; adm.dirty = true; renderGameEditor() };
+  $('gr').onchange = e => { g.recap = e.target.checked; adm.dirty = true };
+  const qs = $('qs');
+  qs.oninput = e => {
+    const box = e.target.closest('[data-qi]'); if (!box) return; const q = g.questions[+box.dataset.qi]; adm.dirty = true;
+    if (e.target.dataset.f === 'text' || e.target.dataset.f === 'note') q[e.target.dataset.f] = e.target.value;
+    if (e.target.dataset.o != null) q.options[+e.target.dataset.o] = e.target.value;
+  };
+  qs.onchange = e => {
+    const box = e.target.closest('[data-qi]'); if (!box) return; const q = g.questions[+box.dataset.qi]; adm.dirty = true;
+    if (e.target.dataset.f === 'kind') { q.kind = e.target.value; if ((q.kind === 'poll' || q.kind === 'quiz') && q.options.length < 2) q.options = ['', '']; if (q.kind === 'quiz' && q.correct == null) q.correct = 0; renderGameEditor() }
+    if (e.target.dataset.cor != null) q.correct = +e.target.dataset.cor;
+  };
+  qs.onclick = e => {
+    const b = e.target.closest('[data-act]'); if (!b) return; const i = +b.closest('[data-qi]').dataset.qi, Q = g.questions, q = Q[i];
+    const a = b.dataset.act; adm.dirty = true;
+    if (a === 'up') [Q[i - 1], Q[i]] = [Q[i], Q[i - 1]];
+    if (a === 'down') [Q[i + 1], Q[i]] = [Q[i], Q[i + 1]];
+    if (a === 'dup') Q.splice(i + 1, 0, JSON.parse(JSON.stringify(q)));
+    if (a === 'del') { if (!confirm('Delete question ' + (i + 1) + '?')) return; Q.splice(i, 1) }
+    if (a === 'addopt') q.options.push('');
+    if (a === 'rmopt') { const j = +b.dataset.j; q.options.splice(j, 1); if (q.correct === j) q.correct = 0; else if (q.correct > j) q.correct-- }
+    renderGameEditor();
+  };
+}
+async function saveGame() {
+  const g = adm.cur;
+  const clean = {...g, name: g.name.trim(), questions: g.questions.map(q => {
+    const o = {text: (q.text || '').trim(), kind: q.kind};
+    if (q.kind === 'poll' || q.kind === 'quiz') o.options = q.options.map(x => x.trim());
+    if (q.kind === 'quiz') o.correct = q.correct ?? 0;
+    if ((q.note || '').trim()) o.note = q.note.trim();
+    return o;
+  })};
+  if (!clean.questions.length) return toast('Add at least one question.');
+  try { const r = await api('hgn_admin_save_game', {p_pin: adm.pin, p_game: clean}); g.id = r.id; adm.dirty = false; toast('Saved! Changes apply to the next game you start.', false); games = await api('hgn_games_list'); renderGameEditor() }
+  catch (er) { toast(er.message) }
+}
+addEventListener('beforeunload', e => { if (adm.dirty) e.preventDefault() });
+
+/* ---------- routing ---------- */
+async function route() {
+  nav();
+  if (location.hash === '#edit') { clearTimeout(pollT); return renderEdit() }
+  if (session) { renderGame(); poll() }
+  else { clearTimeout(pollT); renderHome() }
+}
+addEventListener('hashchange', route);
+document.addEventListener('visibilitychange', () => { if (!document.hidden && session) poll() });
+(async () => {
+  if (session && preJoin && session.code !== preJoin && !session.host) { session = null; save(SKEY, null) }
+  try { games = await api('hgn_games_list') } catch (er) { toast(er.message) }
+  route();
+})();
+}
+</script>
+</body>
+</html>
