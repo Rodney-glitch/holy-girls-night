@@ -247,7 +247,8 @@
     ],
     "kind": "poll"
    }
-  ]
+  ],
+  "how": "Poll with no wrong answers. Read the scenario out loud. Everyone votes: red flag (a warning sign), green flag (a good sign) or beige flag (harmless but a little odd). After the reveal, invite someone to explain their vote, especially from the smallest group. Keep it light and kind."
  },
  {
   "id": "bibledating",
@@ -367,7 +368,8 @@
     ],
     "note": "2 Samuel 6"
    }
-  ]
+  ],
+  "how": "Poll. Each scenario is a real Bible story told as if it happened today. Read it out loud and everyone votes. The Bible reference appears with the results, so take a minute to talk about what really happened in the story."
  },
  {
   "id": "delulu",
@@ -485,7 +487,8 @@
     ],
     "kind": "poll"
    }
-  ]
+  ],
+  "how": "Poll with no wrong answers. Read the situation out loud. Everyone decides: is it real discernment, wishful thinking (delulu), or something to keep praying about? After the reveal, let one or two people share their thinking."
  },
  {
   "id": "profiles",
@@ -605,7 +608,8 @@
     "kind": "quiz",
     "correct": 1
    }
-  ]
+  ],
+  "how": "Trivia with points. Each question is a made-up dating profile for a Bible character. Read the profile out loud, then everyone picks who it belongs to on their phone. Right answers earn 500 to 1,000 points (faster = more). After each reveal, take a moment to recall the Bible story behind it."
  },
  {
   "id": "boaz",
@@ -725,7 +729,8 @@
     ],
     "kind": "poll"
    }
-  ]
+  ],
+  "how": "Group vote. Each question picks one quality of the group's ideal husband, and the most popular answer wins. Read the question, let everyone vote, then announce the winning choice. At the end of the game the final screen shows the full Boaz the group built. Read him out!"
  },
  {
   "id": "scripture",
@@ -964,7 +969,8 @@
     "correct": 0,
     "note": "Psalm 30:5"
    }
-  ]
+  ],
+  "how": "Trivia with points. Read the saying out loud. Is it actually in the Bible, or just something people say? Everyone picks on their phone. When it is in the Bible, the verse reference shows with the results. Faster right answers earn more points."
  },
  {
   "id": "rather",
@@ -1086,7 +1092,8 @@
     ],
     "kind": "poll"
    }
-  ]
+  ],
+  "how": "Poll with no wrong answers. Read both options out loud and everyone picks one. After the reveal, ask one person from each side to share why they chose it."
  },
  {
   "id": "rather2",
@@ -1192,7 +1199,8 @@
      "Skip five years into the future"
     ]
    }
-  ]
+  ],
+  "how": "Poll with no wrong answers. Read both options out loud and everyone picks one. After the reveal, ask one person from each side to share why they chose it."
  },
  {
   "id": "boundaries",
@@ -1322,7 +1330,8 @@
     ],
     "kind": "poll"
    }
-  ]
+  ],
+  "how": "Poll with no wrong answers. Read the situation out loud and everyone picks their first response. After the reveal, talk about it: forgiveness and boundaries can go together."
  },
  {
   "id": "starter",
@@ -1412,7 +1421,8 @@
     ],
     "kind": "poll"
    }
-  ]
+  ],
+  "how": "Fun poll. Everyone picks the answer that describes them best. No right answers, just laughs. Ask a few people to explain their pick."
  },
  {
   "id": "flags2",
@@ -1572,7 +1582,8 @@
      "🙏 Pray about it"
     ]
    }
-  ]
+  ],
+  "how": "Poll with no wrong answers. Read the scenario out loud. Everyone votes red flag, green flag or pray about it. After the reveal, invite someone to explain their vote. Keep it light and kind."
  },
  {
   "id": "feud",
@@ -1632,7 +1643,8 @@
     "kind": "text",
     "note": "Loves God • kindness • loyalty • maturity"
    }
-  ]
+  ],
+  "how": "Everyone types the most common answer they can think of on their phone. When you show results, all the answers appear (without names) along with some sample answers. Talk about which ones came up most."
  },
  {
   "id": "charades",
@@ -1722,7 +1734,8 @@
     "kind": "text",
     "note": "Eutychus falling asleep during Paul’s sermon"
    }
-  ]
+  ],
+  "how": "Acting game. Choose a volunteer actor. On the host screen, tap Show the secret card and let only the actor see it. Hide it from everyone else. The actor acts out the Bible scene without speaking while everyone types their guess on their phone. Press Show results to see the guesses and the answer."
  },
  {
   "id": "taboo",
@@ -1772,7 +1785,8 @@
     "kind": "text",
     "note": "JONAH — Forbidden: Fish, Whale, Nineveh, Ocean"
    }
-  ]
+  ],
+  "how": "Describing game. Choose a volunteer clue-giver. On the host screen, tap Show the secret card and let only them see it. It shows the secret word and the words they may not say. They describe the word while everyone types guesses on their phone. Press Show results to see the guesses and the answer."
  },
  {
   "id": "confessions",
@@ -1822,7 +1836,8 @@
     "text": "What's something you would tell your younger self?",
     "kind": "text"
    }
-  ]
+  ],
+  "how": "Anonymous sharing. Everyone types a short answer on their phone, or skips if they prefer. Show results to display all the answers without names. If the group is comfortable, everyone can guess who wrote what. Keep it kind."
  },
  {
   "id": "awards",
@@ -1896,7 +1911,8 @@
     "text": "👑 Who deserves the Queen Esther award?",
     "kind": "award"
    }
-  ]
+  ],
+  "how": "Group vote. Each question is an award, and everyone votes for someone in the room (names come from who has joined). Make sure everyone has joined before this game starts. The winners appear together on the final screen."
  },
  {
   "id": "girlsawards",
@@ -1954,6 +1970,7 @@
     "text": "Who wins 🎤 The Karaoke Queen?",
     "kind": "award"
    }
-  ]
+  ],
+  "how": "Group vote. Each question is an award, and everyone votes for someone in the room (names come from who has joined). Make sure everyone has joined before this game starts. The winners appear together on the final screen."
  }
 ]

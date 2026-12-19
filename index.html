@@ -58,7 +58,8 @@ input[type=checkbox],input[type=radio]{accent-color:var(--pink);width:20px;heigh
 #qr{background:#fff;padding:10px;border-radius:16px;width:max-content}
 #qr img,#qr canvas{display:block;width:180px;height:180px}
 .games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
-.game{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1.5px solid var(--line);border-radius:16px;cursor:pointer;font-weight:600}
+.game{padding:12px 14px;border:1.5px solid var(--line);border-radius:16px;font-weight:600}.game .gl{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+.game details{margin:8px 0 0 30px;font-size:14px;color:var(--muted);font-weight:500}.game summary{cursor:pointer;color:var(--pink);font-weight:700}.game details p{margin:6px 0 0}
 .game:has(input:checked){border-color:var(--pink);background:var(--soft)}
 .game b{display:block;font-weight:800}.game small{color:var(--muted);display:block;font-size:14px}
 .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}
@@ -139,6 +140,8 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:10px 0 30px}
 .intro .qtext{animation:pop .6s .2s cubic-bezier(.2,.9,.3,1.2) both}
 .cd{width:120px;height:120px;border-radius:50%;margin:10px auto 0;display:grid;place-items:center;background:var(--pink);color:#fff;font-size:64px;font-weight:900}
 .cd span{animation:beat .9s ease-out both;display:block}
+.steps{margin:0;padding-left:22px;line-height:1.55}.steps li{margin:8px 0}.gguide{padding:12px 0;border-top:1px solid var(--line)}.gguide:first-of-type{border-top:0}
+.how{text-align:left;background:var(--soft);border-radius:16px;padding:16px 20px;margin:18px auto 0;max-width:780px;font-size:clamp(17px,2vw,22px);line-height:1.5}.how b{color:var(--pink)}.how p{margin:6px 0 0}
 .roundtag{display:inline-block;background:var(--plum);color:var(--bg);border-radius:99px;padding:6px 16px;font-weight:900;animation:pop .5s both}
 /* timer ring */
 .ring{--p:100;width:84px;height:84px;border-radius:50%;flex:none;display:grid;place-items:center;background:conic-gradient(var(--pink) calc(var(--p)*1%),var(--soft) 0)}
@@ -222,7 +225,7 @@ body.hasrx main{padding-bottom:90px}body.hasrx footer{padding-bottom:90px}
 const API = 'https://vnafkpzdvjtfvzlqqjjv.supabase.co/rest/v1/rpc/';
 const KEY = 'sb_publishable_8NtWj45gUTyhOxQP3wLoHQ_Ym9rtUPc';
 const SKEY = 'hgn-session-v2', PKEY = 'hgn-host-prefs-v1';
-const APP_VERSION = '3';
+const APP_VERSION = '4';
 const SHAPES = ['♥', '★', '●', '◆', '▲', '■'];
 const KINDS = {poll: 'Poll: no right answer', quiz: 'Trivia: one right answer', text: 'Open answer: typed', award: 'Award: vote for a guest'};
 const $ = id => document.getElementById(id);
@@ -249,7 +252,7 @@ function toast(m, err = true) {
 /* ---------- shared state ---------- */
 const AVATARS = ['👑', '🦋', '🌸', '💅', '🎀', '🧸', '🌙', '⭐', '🍓', '🦄', '💖', '🕊️'];
 const RX = ['😂', '🔥', '🙏', '😱', '💅', '❤️', '🚩', '👀'];
-const LOCKED = ['Locked in 🔒', 'Bold choice 👀', 'Okay, decisive queen 👑', 'Your answer is with the Lord now 🙏', 'Submitted. No take-backs 💅', 'Now we wait… ⏳'];
+const LOCKED = ['Answer locked in 🔒', 'Got it! ✓', 'Answer received 💗', 'Thanks! Waiting for the others…', 'Locked in ✨'];
 let games = [], session = load(SKEY, null), s = null, sig = '', draft = '', showClue = false, busy = false;
 let prefs = Object.assign({games: ['flags'], seconds: 20, per_game: 0, shuffle: false, auto: true, voters: true}, load(PKEY, {}));
 let endAt = 0, introEnd = 0, autoAsked = -1, pollT = null, entered = '', rxSince = 0, rxReady = false, lastTickSec = -1;
@@ -291,9 +294,9 @@ addEventListener('pointerdown', () => Snd.init(), true);
 const boom = (big = false) => window.confetti?.({particleCount: big ? 220 : 110, spread: big ? 110 : 75, startVelocity: big ? 55 : 40, origin: {y: .65}, colors: ['#d63a72', '#f5b700', '#6a4cc2', '#158f75', '#ffffff'], disableForReducedMotion: true});
 
 function nav() {
-  const view = location.hash === '#edit' ? 'edit' : 'play';
+  const view = /^#(edit|guide)$/.test(location.hash) ? 'edit' : 'play';
   const snd = `<button class="ico" id="snd" aria-label="${Snd.on ? 'Mute sounds' : 'Turn sounds on'}" title="Sounds">${Snd.on ? '🔊' : '🔇'}</button>`;
-  $('nav').innerHTML = `<div class="tools">${view === 'edit' ? `<a class="pill" href="#">Back to game</a>`
+  $('nav').innerHTML = `<div class="tools">${view === 'edit' ? `<a class="pill" href="#">${session ? 'Back to game' : 'Home'}</a>`
     : snd + (session ? `<button class="ghost tiny" id="leave">${session.host ? 'Close host screen' : 'Leave'}</button>` : `<a class="pill" href="#edit">Edit questions</a>`)}</div>`;
   const l = $('leave'); if (l) l.onclick = leave;
   const b = $('snd'); if (b) b.onclick = () => { Snd.on = !Snd.on; save('hgn-sound', Snd.on); Snd.init(); Snd.play('pop'); nav() };
@@ -322,14 +325,14 @@ function renderHome() {
   document.body.classList.remove('hasrx');
   const myAv = load('hgn-avatar', AVATARS[Math.floor(Math.random() * AVATARS.length)]);
   $('app').innerHTML = `<section class="hero"><div><h1>Holy girls.<br>Good vibes.</h1>
-  <p class="muted" style="font-size:19px">Grab your phone, enter the room code and vote along. Polls, Bible trivia, red flags and a little friendly chaos.</p>
+  <p class="muted" style="font-size:19px">Grab your phone, enter the room code and vote along. Polls, Bible trivia and lots of laughs together.</p>
   <form class="card join" id="joinf"><h2>Join the game</h2>
   <label for="room">Room code</label><input id="room" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="123456" required value="${esc(preJoin)}">
   <label for="nick">Your nickname</label><input id="nick" maxlength="24" autocomplete="nickname" placeholder="e.g. Queen Esther" required value="${esc(load('hgn-nick', ''))}">
   <label>Pick your avatar</label><div class="avs" role="radiogroup">${AVATARS.map(a => `<label><input type="radio" name="av" value="${a}" ${a === myAv ? 'checked' : ''}>${a}</label>`).join('')}</div>
   <button id="joinb">Join →</button></form></div>${art}</section>
   <div class="grid"><section class="card"><h3>Hosting tonight?</h3><p class="muted">Open this on the laptop or TV everyone can see. You'll need your admin PIN.</p>
-  <button class="soft" id="hostb">Start a party room</button></section>
+  <div class="row"><button class="soft" id="hostb">Start a party room</button><a href="#guide">Read the host guide →</a></div></section>
   <section class="card"><h3>Tonight's lineup</h3><div class="lineup">${games.map(g => `<span class="pill">${esc(g.name)}</span>`).join('') || '<span class="muted">No games yet.</span>'}</div></section></div>`;
   $('joinf').onsubmit = async e => {
     e.preventDefault(); if (busy) return; busy = true; $('joinb').disabled = true; Snd.init();
@@ -363,7 +366,7 @@ function askPin(title, text, fn) {
 /* ---------- game loop ---------- */
 async function poll() {
   clearTimeout(pollT);
-  if (!session || location.hash === '#edit') return;
+  if (!session || /^#(edit|guide)$/.test(location.hash)) return;
   const mine = session;
   try {
     const v = await api('hgn_state', {p_code: mine.code, p_token: mine.token, p_since: rxSince});
@@ -386,6 +389,15 @@ function netBanner(on) {
   document.body.append(b);
 }
 function viewOf(v) { return v.phase === 'question' && performance.now() < introEnd ? 'intro' : v.phase }
+function roundIntro() {
+  const r = s.round, host = s.host;
+  let o = `<section class="card intro"><span class="roundtag">Game ${r.number} of ${r.rounds}</span><h1 style="margin:14px 0 4px">${esc(r.game)}</h1>
+  <p class="muted">${plural(r.count, 'question')} · ${kindLabel(r.kind)}${r.desc ? ' · ' + esc(r.desc) : ''}</p>`;
+  if (r.how) o += `<div class="how"><b>How to play</b><p>${esc(r.how)}</p></div>`;
+  if (host) o += `<div class="row" style="justify-content:center;margin-top:20px"><button class="ghost" id="end">End game</button><button class="soft" id="skipround">Skip this game</button><button id="go" style="font-size:19px">Start this game →</button></div><p class="small muted">Read the instructions out loud, then press Start.</p>`;
+  else o += `<p class="muted" style="margin-top:16px">Your host is explaining the game. Get ready! 💗</p>`;
+  return o + '</section>';
+}
 function apply(v) {
   if (s && s.index !== v.index) { draft = ''; showClue = false; doneSeen = new Set() }
   const now = performance.now();
@@ -465,6 +477,12 @@ function live(quiet = false) {
     return;
   }
   const l = $('live'); if (l) l.textContent = `${s.answered} / ${s.expected ?? s.count} answered`;
+  const w = $('waitlist');
+  if (w) {
+    const left = s.players.filter(p => !p.done), slow = left.some(p => p.away);
+    w.innerHTML = s.phase === 'question' && left.length && left.length <= 6
+      ? `Waiting for ${left.map(p => esc(p.avatar + ' ' + p.name) + (p.away ? ' 💤' : '')).join(', ')}${slow ? '<br><span class="small">Weak connection? Press <b>Show results</b> whenever you are ready.</span>' : ''}` : '';
+  }
   const d = $('done');
   if (d) s.players.filter(p => p.done && !doneSeen.has(p.name)).forEach(p => {
     doneSeen.add(p.name); const sp = document.createElement('span'); sp.textContent = p.avatar; sp.title = p.name; d.append(sp); if (s.host && !quiet) Snd.play('pop');
@@ -497,6 +515,7 @@ function renderGame() {
   let o = `<div class="row spread"><div class="row"><span class="pill">Room ${esc(s.code)}</span><span class="muted small">${plural(s.count, 'player')}${s.me ? ' · ' + esc(s.avatar || '') + ' <b>' + esc(s.me) + '</b>' : ''}</span></div>${!host && s.score ? `<span class="pill">⭐ ${s.score}</span>` : ''}</div>`;
   if (s.phase === 'lobby') o += host ? hostLobby() : playerLobby();
   else if (s.phase === 'finished') o += finished();
+  else if (s.phase === 'round' && s.round) o += roundIntro();
   else if (s.question) o += view === 'intro' ? intro() : s.phase === 'results' ? results() : question();
   if (!host) o += `<div class="rxbar" aria-label="Send a reaction">${RX.map(e => `<button data-rx="${e}" aria-label="React ${e}">${e}</button>`).join('')}</div>`;
   $('app').innerHTML = o;
@@ -507,12 +526,12 @@ function renderGame() {
 
 function roomCount() {
   const away = s.players.filter(p => p.away).length;
-  return `In the room · ${s.count}` + (away ? ` <span class="muted small">(${away} away 💤)</span>` : '');
+  return `In the room · ${s.count}` + (away ? ` <span class="muted small">(${away} with a weak connection 💤)</span>` : '');
 }
 function bubbles(canKick) {
   const out = s.players.map(p => {
     const isNew = !seenPlayers.has(p.name);
-    return `<span class="bub${isNew ? ' new' : ''}${p.away ? ' away' : ''}" title="${p.away ? 'Away: phone asleep or closed' : ''}">${av(p)}${esc(p.name)}${p.away ? ' 💤' : ''}${canKick ? `<button data-kick="${esc(p.name)}" aria-label="Remove ${esc(p.name)}">×</button>` : ''}</span>`;
+    return `<span class="bub${isNew ? ' new' : ''}${p.away ? ' away' : ''}" title="${p.away ? 'Weak connection or phone asleep. Still in the game.' : ''}">${av(p)}${esc(p.name)}${p.away ? ' 💤' : ''}${canKick ? `<button data-kick="${esc(p.name)}" aria-label="Remove ${esc(p.name)}">×</button>` : ''}</span>`;
   }).join('');
   if (s.host && s.players.some(p => !seenPlayers.has(p.name)) && seenPlayers.size) Snd.play('pop');
   s.players.forEach(p => seenPlayers.add(p.name));
@@ -527,10 +546,10 @@ function hostLobby() {
   const sel = new Set(prefs.games.filter(id => games.some(g => g.id === id)));
   return `<section class="card"><div class="lobby"><div><p class="muted" style="margin:0">Join at <b>${esc(location.host + location.pathname)}</b> with code</p>
   <div class="code">${esc(s.code)}</div><p class="small muted" style="overflow-wrap:anywhere">${esc(joinLink())}</p>
-  <div class="row"><button id="copy">Copy join link</button><span class="small muted">Want to play too? Join on your phone.</span></div></div><div id="qr" aria-label="QR code to join"></div></div></section>
-  <section class="card"><h3>${roomCount()}</h3><div class="names" id="plist">${bubbles(true) || '<p class="waiting">Waiting for the girls to join… 💅</p>'}</div></section>
+  <div class="row"><button id="copy">Copy join link</button><span class="small muted">Want to play too? Join on your phone. New to hosting? <a href="#guide" target="_blank">Read the host guide</a></span></div></div><div id="qr" aria-label="QR code to join"></div></div></section>
+  <section class="card"><h3>${roomCount()}</h3><div class="names" id="plist">${bubbles(true) || '<p class="waiting">Waiting for guests to join…</p>'}</div></section>
   <section class="card"><div class="row spread"><h3 style="margin:0">Choose tonight's games</h3><div class="row"><button class="soft tiny" id="all">All</button><button class="ghost tiny" id="none">Clear</button></div></div>
-  <div class="games">${games.map(g => `<label class="game"><input type="checkbox" data-game="${esc(g.id)}" ${sel.has(g.id) ? 'checked' : ''}><span><b>${esc(g.name)}</b><small>${g.count} questions · ${esc(g.description)}</small></span></label>`).join('')}</div>
+  <div class="games">${games.map(g => `<div class="game"><label class="gl"><input type="checkbox" data-game="${esc(g.id)}" ${sel.has(g.id) ? 'checked' : ''}><span><b>${esc(g.name)}</b><small>${g.count} questions · ${esc(g.description)}</small></span></label>${g.how ? `<details><summary>How to play</summary><p>${esc(g.how)}</p></details>` : ''}</div>`).join('')}</div>
   <div class="opts"><label>Seconds per question<select id="secs">${[10, 15, 20, 30, 45, 60, 90, 120].map(n => `<option ${n === prefs.seconds ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
   <label>Questions per game<select id="per">${[0, 3, 5, 8, 10, 12, 15, 20].map(n => `<option value="${n}" ${n === prefs.per_game ? 'selected' : ''}>${n || 'All'}</option>`).join('')}</select></label></div>
   <div class="row"><label class="row"><input type="checkbox" id="shuf" ${prefs.shuffle ? 'checked' : ''}> Shuffle questions</label>
@@ -564,8 +583,8 @@ function question() {
   }
   if (closed && !host) o += `<div class="status">Time's up! ⏰</div>`;
   if (host) {
-    o += `<div class="done" id="done" aria-label="Who has answered"></div>
-    <div class="hostbar"><b class="live" id="live"></b><div class="row"><button class="ghost" id="end">End game</button><button class="soft" id="skip">Skip</button><button id="reveal">Show results →</button></div></div>`;
+    o += `<div class="done" id="done" aria-label="Who has answered"></div><p class="muted center" id="waitlist" aria-live="polite"></p>
+    <div class="hostbar"><b class="live" id="live"></b><div class="row"><button class="ghost" id="end">End game</button><button class="soft" id="skip">Skip question</button><button id="reveal">Show results →</button></div></div>`;
   } else if (!answered) o += `<p class="center small muted live" id="live"></p>`;
   return o + '</section>';
 }
@@ -595,24 +614,24 @@ function headline(q) {
   if (q.kind === 'award') return tops.length > 1 ? `It's a tie! ${tops.map(esc).join(' & ')} 🤝` : `👑 ${esc(tops[0])} takes it!`;
   if (max === total && total > 1) return `Unanimous! 💯 ${esc(tops[0])}`;
   if (tops.length > 1) return `It's a tie! 🤝`;
-  return `The girls have spoken: ${esc(tops[0])}`;
+  return `The group chose: ${esc(tops[0])}`;
 }
 
 function myFeedback(q) {
   const mine = s.selected, answered = mine !== null && mine !== undefined;
   if (q.kind === 'quiz') {
     if (mine === s.correct) return `<div class="fb good"><div class="big">Correct!</div><p>+${s.last_points} points${s.streak > 1 ? ` · 🔥 ${s.streak} in a row` : ''}</p><p>You're in ${ordinal(s.rank)} place</p></div>`;
-    return `<div class="fb bad"><div class="big">${answered ? 'Oops!' : 'Too slow! ⏰'}</div><p>The answer was ${esc(q.options[s.correct])}</p>${s.score > 0 ? `<p>You're in ${ordinal(s.rank)} place</p>` : '<p>Next one is yours!</p>'}</div>`;
+    return `<div class="fb bad"><div class="big">${answered ? 'Not quite' : "Time's up ⏰"}</div><p>The answer was ${esc(q.options[s.correct])}</p>${s.score > 0 ? `<p>You're in ${ordinal(s.rank)} place</p>` : '<p>Next one is yours!</p>'}</div>`;
   }
   if (q.kind === 'text') return `<div class="fb meh"><div class="big">👀</div><p>Answers are up on the big screen</p></div>`;
-  if (!answered) return `<div class="fb meh"><div class="big">Missed it 👀</div><p>Get the next one!</p></div>`;
-  if (q.kind === 'award' && iWon()) return `<div class="fb gold"><div class="big">You won! 👑</div><p>The girls voted for you</p></div>`;
+  if (!answered) return `<div class="fb meh"><div class="big">No answer this time</div><p>Catch the next one!</p></div>`;
+  if (q.kind === 'award' && iWon()) return `<div class="fb gold"><div class="big">You won! 👑</div><p>The group voted for you</p></div>`;
   const c = s.counts || [], total = c.reduce((a, b) => a + b, 0), max = Math.max(...c), n = c[mine] || 0;
   if (total <= 1) return `<div class="fb meh"><div class="big">Vote counted ✓</div></div>`;
   if (n === total) return `<div class="fb good"><div class="big">Everyone agrees! 💯</div><p>You're all on the same page</p></div>`;
-  if (n === 1) return `<div class="fb gold"><div class="big">Unique queen 🦄</div><p>Only you picked ${esc(q.options[mine])}</p></div>`;
-  if (n === max) return `<div class="fb good"><div class="big">With the majority 💅</div><p>${n - 1} other${n === 2 ? '' : 's'} agreed with you</p></div>`;
-  return `<div class="fb meh"><div class="big">Hot take! 🌶️</div><p>Only ${n - 1} other${n === 2 ? '' : 's'} agreed with you</p></div>`;
+  if (n === 1) return `<div class="fb gold"><div class="big">One of a kind ✨</div><p>Only you picked ${esc(q.options[mine])}</p></div>`;
+  if (n === max) return `<div class="fb good"><div class="big">With the majority 🤝</div><p>${n - 1} other${n === 2 ? '' : 's'} agreed with you</p></div>`;
+  return `<div class="fb meh"><div class="big">A different view 💭</div><p>Only ${n - 1} other${n === 2 ? '' : 's'} agreed with you</p></div>`;
 }
 const ordinal = n => n ? n + (['th', 'st', 'nd', 'rd'][(n % 100 > 10 && n % 100 < 14) ? 0 : n % 10 < 4 ? n % 10 : 0] || 'th') : '–';
 
@@ -655,8 +674,8 @@ function finished() {
   if (!s.host && s.score > 0) o += `<div class="fb ${s.rank <= 3 ? 'gold' : 'meh'}"><div class="big">${['', '🥇 1st place!', '🥈 2nd place!', '🥉 3rd place!'][s.rank] || 'You finished ' + ordinal(s.rank)}</div><p>${s.score} points</p></div>`;
   o += `<section class="card center"><h1>${top.length ? 'And the winners are…' : "That's a wrap!"}</h1>`;
   if (top.length) o += `<div class="podium">${[1, 0, 2].filter(i => top[i]).map(i => `<div class="p${i + 1}"><span class="av">${esc(top[i].avatar)}</span><div class="nm">${esc(top[i].name)}</div><div class="small muted nm">${top[i].score} pts</div><div class="blk">${i + 1}</div></div>`).join('')}</div>`;
-  o += `<p class="muted fadeup" style="animation-delay:${top.length ? 3 : 0}s">Thanks for playing, girls. Good night and God bless 💗</p>`;
-  if (s.host) o += `<div class="row" style="justify-content:center;margin-top:16px"><button id="again">Play again with the same girls</button><button class="ghost" id="newroom">New room</button></div>`;
+  o += `<p class="muted fadeup" style="animation-delay:${top.length ? 3 : 0}s">Thanks for playing! Good night and God bless 💗</p>`;
+  if (s.host) o += `<div class="row" style="justify-content:center;margin-top:16px"><button id="again">Play again with the same group</button><button class="ghost" id="newroom">New room</button></div>`;
   o += '</section>';
   if (lb.length) o += board(50, false);
   if (picks.length) o += `<section class="card"><h3>The group has spoken</h3>${picks.map(w => `<div class="score"><span>${esc(w.question)}</span><b>${esc(w.choices.join(' / '))}</b></div>`).join('')}</section>`;
@@ -680,6 +699,8 @@ function wireGame() {
   on('reveal', () => act('reveal'));
   on('next', () => act('next'));
   on('skip', () => act('next'));
+  on('go', () => { Snd.init(); act('go') });
+  on('skipround', () => { if (confirm('Skip the rest of this game and go to the next one?')) act('skipround') });
   on('end', () => { if (confirm('End the game for everyone and show the final results?')) act('end') });
   on('again', () => act('again'));
   on('newroom', () => { session = null; save(SKEY, null); s = null; route(); $('hostb')?.click() });
@@ -702,6 +723,35 @@ function wireGame() {
     on('start', () => { store(); Snd.init(); act('start', {games: prefs.games, seconds: prefs.seconds, per_game: prefs.per_game, shuffle: prefs.shuffle, show_voters: prefs.voters}) });
     upd();
   }
+}
+/* ---------- host guide ---------- */
+function renderGuide() {
+  const steps = (t, items) => `<section class="card"><h3>${t}</h3><ol class="steps">${items.map(x => `<li>${x}</li>`).join('')}</ol></section>`;
+  $('app').innerHTML = `<section class="card"><h1 style="margin:0 0 6px">Host guide</h1><p class="muted" style="font-size:19px;margin:0">Everything you need to run the night. It takes 2 minutes to read.</p></section>
+  ${steps('Before guests arrive', [
+    'Open this website on a laptop and connect it to the TV if you can. Everyone should be able to see the screen.',
+    'Press <b>Start a party room</b> on the home page and enter the admin PIN you were given.',
+    'A room code and QR code appear. Guests scan the QR code (or open the link and type the code), pick a nickname and an avatar.',
+    'Their names pop up on your screen as they join. Tap × next to a name to remove someone (for example a duplicate).'])}
+  ${steps('Starting the game', [
+    'Tick the games you want to play. Tap <b>How to play</b> under any game to read what it is.',
+    'Choose the seconds per question and how many questions per game. 20 to 30 seconds works well.',
+    'Leave <b>Show results automatically</b> on: the results then appear as soon as everyone has answered or the time runs out.',
+    'Press <b>Start game</b>.'])}
+  ${steps('During each game', [
+    'Every game opens with a screen that explains how to play. Read it out loud, then press <b>Start this game</b>. Press <b>Skip this game</b> if you want to move on.',
+    'Read each question out loud. Everyone answers on their phone and you can see who has answered.',
+    'Press <b>Show results</b> whenever you are ready; you don\'t have to wait for the timer. After the results, talk about it for a moment, then press <b>Next question</b>.',
+    '<b>Skip question</b> moves on without results. <b>End game</b> jumps straight to the final podium.',
+    'For charades and taboo, tap <b>Show the secret card</b> and show it only to the actor or clue-giver.'])}
+  ${steps('If something goes wrong', [
+    '<b>Someone\'s phone or Wi-Fi drops:</b> they stay in the game with their score and show a 💤 next to their name. The game waits for everyone, so if you are waiting on them just press <b>Show results</b>. When they reopen the page, they carry on.',
+    '<b>Someone lost the game page:</b> they open the link again and join with the <b>same nickname</b>. They get their spot and points back (after about 20 seconds).',
+    '<b>Someone leaves for good:</b> when a guest presses <b>Leave</b>, they are removed from the room straight away.',
+    '<b>Your host screen closed:</b> open the website again in the same browser and it comes straight back. On a different device, go to <b>Edit questions → Rooms → Open host screen</b> (needs the PIN).'])}
+  <section class="card"><h3>The games</h3>${games.map(g => `<div class="gguide"><b>${esc(g.name)}</b> <span class="muted small">${g.count} questions</span>${g.description ? `<p class="muted" style="margin:2px 0">${esc(g.description)}</p>` : ''}${g.how ? `<p style="margin:4px 0 0">${esc(g.how)}</p>` : ''}</div>`).join('') || '<p class="muted">No games yet.</p>'}</section>
+  <p class="center"><a class="pill" href="#">Back to the home page</a></p>`;
+  scrollTo(0, 0);
 }
 /* ---------- editor ---------- */
 let adm = {pin: sessionStorage.getItem('hgn-pin') || '', games: [], cur: null, dirty: false, view: 'list'};
@@ -734,7 +784,7 @@ async function renderEdit() {
   <p class="small muted">Restoring adds back the original games. It overwrites games with the same name you've edited.</p></section></div>
   <section class="card"><h3>Change PIN</h3><form id="cp" class="row"><input id="np" type="password" autocomplete="new-password" minlength="6" placeholder="New PIN (6+ characters)" style="flex:1;margin:0" required><button>Change</button></form></section>`;
   const on = (id, f) => { const e = $(id); if (e) e.onclick = f };
-  on('newg', () => openGame({id: '', name: '', description: '', host_clue: false, recap: false, questions: [{text: '', kind: 'poll', options: ['', '']}]}));
+  on('newg', () => openGame({id: '', name: '', description: '', how: '', host_clue: false, recap: false, questions: [{text: '', kind: 'poll', options: ['', '']}]}));
   on('logout', () => { adm.pin = ''; sessionStorage.removeItem('hgn-pin'); renderEdit() });
   document.querySelectorAll('[data-edit]').forEach(b => b.onclick = () => openGame(adm.games[+b.dataset.edit]));
   document.querySelectorAll('[data-up],[data-down]').forEach(b => b.onclick = async () => {
@@ -784,6 +834,7 @@ function renderGameEditor() {
   $('app').innerHTML = `<div class="row spread"><button class="ghost" id="back">← All games</button><div class="row">${g.id ? '<button class="ghost" id="delg" style="color:var(--bad)">Delete game</button>' : ''}<button id="saveg">Save game</button></div></div>
   <section class="card"><label for="gn">Game name</label><input id="gn" maxlength="80" value="${esc(g.name)}" placeholder="e.g. Delulu or Discernment?">
   <label for="gd">Short description</label><input id="gd" maxlength="200" value="${esc(g.description)}" placeholder="Shown when the host picks games">
+  <label for="gh">How to play (shown to the host before the game starts)</label><textarea id="gh" rows="3" maxlength="1000" placeholder="Explain the game in a few sentences, as you would say it out loud.">${esc(g.how || '')}</textarea>
   <label class="row"><input type="checkbox" id="gc" ${g.host_clue ? 'checked' : ''}> Secret card game (charades, taboo): the note is shown privately to the host</label>
   <label class="row" style="margin-top:8px"><input type="checkbox" id="gr" ${g.recap ? 'checked' : ''}> Show the group's winning picks on the final screen</label></section>
   <div id="qs">${g.questions.map((q, i) => qEditor(q, i, g)).join('')}</div>
@@ -799,6 +850,7 @@ function renderGameEditor() {
   on('addbulk', () => { const lines = $('bulk').value.split('\n').map(x => x.trim()).filter(Boolean); if (!lines.length) return; lines.forEach(t => g.questions.push({...tmpl(), text: t})); adm.dirty = true; renderGameEditor(); toast(lines.length + ' questions added. Remember to save.', false) });
   $('gn').oninput = e => { g.name = e.target.value; adm.dirty = true };
   $('gd').oninput = e => { g.description = e.target.value; adm.dirty = true };
+  $('gh').oninput = e => { g.how = e.target.value; adm.dirty = true };
   $('gc').onchange = e => { g.host_clue = e.target.checked; adm.dirty = true; renderGameEditor() };
   $('gr').onchange = e => { g.recap = e.target.checked; adm.dirty = true };
   const qs = $('qs');
@@ -826,7 +878,7 @@ function renderGameEditor() {
 }
 async function saveGame() {
   const g = adm.cur;
-  const clean = {...g, name: g.name.trim(), questions: g.questions.map(q => {
+  const clean = {...g, name: g.name.trim(), how: (g.how || '').trim(), questions: g.questions.map(q => {
     const o = {text: (q.text || '').trim(), kind: q.kind};
     if (q.kind === 'poll' || q.kind === 'quiz') o.options = q.options.map(x => x.trim());
     if (q.kind === 'quiz') o.correct = q.correct ?? 0;
@@ -843,6 +895,7 @@ addEventListener('beforeunload', e => { if (adm.dirty) e.preventDefault() });
 async function route() {
   nav();
   if (location.hash === '#edit') { clearTimeout(pollT); document.body.classList.remove('hasrx'); return renderEdit() }
+  if (location.hash === '#guide') { clearTimeout(pollT); document.body.classList.remove('hasrx'); return renderGuide() }
   if (session) { renderGame(); poll() }
   else { clearTimeout(pollT); renderHome() }
 }

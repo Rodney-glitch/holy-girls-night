@@ -22,10 +22,12 @@ A live, Kahoot-style party game for a PJ party with the Bible study girls. Guest
 
 Games marked "secret card" (charades, taboo) show the note privately to the host until results.
 
+## Host guide
+Send the host this link: https://rodney-glitch.github.io/holy-girls-night/#guide. It explains how to run the night and what every game is. Each game also opens with a "How to play" screen; edit that text in **Edit questions**.
+
 ## How dropouts are handled
-- A guest counts as "here" while her page is open (it checks in every second). If her phone sleeps or the tab closes, she shows as **away 💤** on the host screen after 15 seconds, and questions stop waiting for her.
-- Away guests come back automatically when they reopen the page, with their score.
-- **Leave** removes a guest from the room straight away.
-- Lost your session (new phone, cleared browser)? Join with the same nickname: once that seat has been quiet for 20 seconds you get it back, score included.
+- A guest with a weak connection or a sleeping phone stays in the game with her score and shows **💤** on the host screen. The game waits for everyone; the host can press **Show results** at any time.
+- She carries on when the page reconnects. If she lost the page, she joins again with the same nickname (after about 20 seconds) and gets her spot back.
+- Only **Leave** (or the host's × in the lobby) removes a guest.
 - If the connection drops, the page shows "Reconnecting…" and keeps trying.
 - Open pages check `version.json` and reload themselves when a new version is published. Bump `APP_VERSION` in `index.html` and `version.json` together on each release.
